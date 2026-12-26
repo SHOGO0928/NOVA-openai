@@ -2,7 +2,7 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
-## [0.5] — 2026-12-26 (short-text implementation committed; tests pending)
+## [0.5] — 2026-12-26 (initial short-text inference tests passed)
 
 ### Added
 - Added `sentence_features.py` to encode known-word counts, capped at 3 per vocabulary item.
@@ -19,8 +19,14 @@ All notable NOVA project changes are recorded here in reverse chronological orde
 
 ### Verification
 - Source files and README have been committed to the main repository.
-- User training and inference tests have not yet been run.
-- Next checks: train, then test `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
+- User ran `python main_sentences.py` and provided initial test results:
+  - `ねこでんしゃ` → 動物+乗り物 (動物 0.9996, 乗り物 0.9994; 食べ物 0.0007).
+  - `りんご` → 食べ物 (1.0000).
+  - `ねこ` → 動物 (0.9999; the pasted detected-token text looked garbled, so this may be a copy/OCR issue or a terminal display issue).
+  - `でんしゃ` → 乗り物 (0.9999).
+  - `パンバナナ` (pasted as `パンナナ`) → 食べ物 (1.0000); the output appeared to detect `パン` and `バナナ`.
+- These results confirm initial short-text and multi-label inference for one- and two-category inputs.
+- A combined three-category input such as `りんごねこでんしゃ` remains untested.
 
 ### Limitations
 - The tokenizer recognizes only the fixed 12-word vocabulary.
