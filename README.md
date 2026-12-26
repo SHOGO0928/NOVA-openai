@@ -4,6 +4,8 @@ This repository is the long-term development record for the NOVA project.
 
 The main implementation lives in [SHOGO0928/NOVA](https://github.com/SHOGO0928/NOVA). The published web app is [NOVA Web](https://shogo0928.github.io/NOVA/).
 
+> **Change history:** See [CHANGELOG.md](./CHANGELOG.md) for version-by-version additions, changes, fixes, experiments, and verification notes.
+
 ## Project goal
 
 Build NOVA step by step as a small neural-network project, starting from simple logic learning and gradually moving toward text and conversational capabilities. NOVA is an educational from-scratch project; it is not currently a ChatGPT-scale language model.
@@ -64,3 +66,4 @@ Planned direction:
 - Explain concepts and commands in beginner-friendly Japanese.
 - Keep source code and the live web app in the main `NOVA` repository.
 - Use this `NOVA-openai` repository as the chronological project journal.
+- Maintain both this overview and the [changelog](./CHANGELOG.md) as the project evolves.
