@@ -35,32 +35,43 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 - User confirmed Python training and CLI inference.
 - The training-check score for `こんばんは` once differed from a separate CLI result; this remains a minor item to investigate.
 - The trained model was pushed in commit `d52a072`.
-- Updated browser model loading in commit `9ef04f6` to bypass cached responses and expose loading errors.
-- **User subsequently confirmed that the browser model loaded successfully.** NOVA 0.3 is therefore verified in Python training, CLI inference, and the browser model-loading path.
+- Updated browser model loading in commit `9ef04f6`.
+- User confirmed the browser model loaded successfully.
 
 This version remains a small character-pattern classifier, not general Japanese understanding or a conversational language model.
 
-### NOVA 0.4 — Word-level category experiment (implementation added; testing pending)
+### NOVA 0.4 — Word-level category experiment
 
-- Added `word_features.py` with a fixed 12-word Japanese vocabulary.
-- Added a simple longest-match tokenizer so known words can be detected even when Japanese text has no spaces.
-- Encodes known-word presence as a 12-feature vector.
-- Added three categories: 食べ物, 動物, and 乗り物.
-- Added `train_words.py` to train a separate model at `data/model_0_4.json`.
-- Added `main_words.py` for command-line inference.
-- Kept the 0.3 files and `data/model.json` separate and unchanged.
-- Implementation commits:
-  - `word_features.py`: `9411db5`
-  - `train_words.py`: `9fd61ff`
-  - `main_words.py`: `4f2cb4e`
-- Training and inference have **not yet been confirmed by the user**. The next step is to pull the updates in Codespaces, train the model, and test known and unknown words.
+- Added `word_features.py` with a fixed 12-word Japanese vocabulary and a longest-match tokenizer.
+- Added categories 食べ物, 動物, and 乗り物.
+- Added separate training and CLI files.
+- User ran the training and CLI successfully.
+- User-tested single-word results:
+  - `ねこ` → 動物 (0.9961)
+  - `りんご` → 食べ物 (0.9953)
+  - `でんしゃ` → 乗り物 (0.9958)
+- A combined input `りんごねこ` produced high scores for both 食べ物 (0.8290) and 動物 (0.7854), but the old CLI still selected only one top category. This exposed the need for multi-label output.
+- The tokenizer's detected-word display for `ねこ` appeared as `12 Z` in the user's pasted terminal output; the source uses Japanese token strings, so this display should be checked if it persists.
 
-The 0.4 tokenizer is a deliberately small fixed-vocabulary experiment, not a general-purpose Japanese morphological analyzer.
+### NOVA 0.4.1 — Multi-label word-category improvement (code committed; tests pending)
+
+- Updated `train_words.py` to train on all 12 single-word examples and all 66 two-word combinations.
+- Uses multi-hot targets, allowing multiple categories to be active for a combined input.
+- Updated `main_words.py` to show all categories with scores at or above 0.5 instead of always selecting only one.
+- Saves the new model as `data/model_0_4_1.json`, preserving the earlier 0.4 model.
+- Commits:
+  - training update: `b350ce5`
+  - multi-label runner update: `22ae602`
+  - model path syntax fix: `718912b`
+- New training and inference have not yet been tested by the user. Next, run `git pull --rebase origin main`, then `python train_words.py`, followed by `python main_words.py`.
+
+The tokenizer still recognizes only its fixed vocabulary. This experiment does not yet provide general Japanese language understanding.
 
 ## Current status — 2026-12-26
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
-- **0.4:** Initial word-level implementation committed; Codespaces training and inference tests pending.
+- **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
+- **0.4.1:** Multi-label training and display code committed; new model training and combined-input verification pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -68,10 +79,11 @@ The 0.4 tokenizer is a deliberately small fixed-vocabulary experiment, not a gen
 ## Next steps
 
 1. In Codespaces, run `git pull --rebase origin main`.
-2. Run `python train_words.py` and check that all 12 training examples are classified correctly.
-3. Run `python main_words.py` and test `りんご`, `ねこ`, `でんしゃ`, and a combined input such as `りんごねこ`.
-4. Test an unknown word and confirm NOVA reports that it does not know it.
-5. Record the actual results before marking 0.4 complete.
+2. Run `python train_words.py` and wait for the training checks.
+3. Run `python main_words.py`.
+4. Test `りんご`, `ねこ`, `でんしゃ`, and `りんごねこ`.
+5. Confirm that `りんごねこ` displays both 食べ物 and 動物.
+6. If the detected-word display for `ねこ` still looks wrong, inspect the terminal output and encoding.
 
 ## Working principles
 
