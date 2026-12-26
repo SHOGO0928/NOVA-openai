@@ -2,7 +2,7 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
-## [0.5] — 2026-12-26 (initial short-text inference tests passed)
+## [0.5] — 2026-12-26 (short-text multi-label tests verified)
 
 ### Added
 - Added `sentence_features.py` to encode known-word counts, capped at 3 per vocabulary item.
@@ -26,7 +26,10 @@ All notable NOVA project changes are recorded here in reverse chronological orde
   - `でんしゃ` → 乗り物 (0.9999).
   - `パンバナナ` (pasted as `パンナナ`) → 食べ物 (1.0000); the output appeared to detect `パン` and `バナナ`.
 - These results confirm initial short-text and multi-label inference for one- and two-category inputs.
-- A combined three-category input such as `りんごねこでんしゃ` remains untested.
+- User additionally tested `りんごねこでんしゃ`:
+  - Detected all three words: `りんご`, `ねこ`, `でんしゃ`.
+  - All three categories were active: 食べ物 0.9977, 動物 0.9986, 乗り物 0.9968.
+- This verifies simultaneous multi-label classification across all three available categories for the tested known-word input.
 
 ### Limitations
 - The tokenizer recognizes only the fixed 12-word vocabulary.
