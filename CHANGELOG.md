@@ -2,7 +2,7 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
-## [0.4.1] — 2026-12-26 (multi-label implementation; tests pending)
+## [0.4.1] — 2026-12-26 (multi-label implementation and tests verified)
 
 ### Added / Changed
 - Updated `train_words.py` to generate 78 examples: all 12 single words and all 66 possible two-word combinations.
@@ -16,9 +16,12 @@ All notable NOVA project changes are recorded here in reverse chronological orde
 - Model path syntax fix: `718912b`
 
 ### Verification
-- Code has been committed to the main repository.
-- Training and inference using the 0.4.1 model have not yet been tested in Codespaces.
-- Next tests: train the model, then verify `りんご`, `ねこ`, `でんしゃ`, and `りんごねこ`. The mixed input should show both 食べ物 and 動物.
+- User successfully trained and tested the 0.4.1 model in Codespaces.
+- `りんご` → 食べ物 (1.0000)
+- `ねこ` → 動物 (1.0000)
+- `でんしゃ` → 乗り物 (1.0000)
+- `りんごねこ` was tokenized as `りんご` and `ねこ`, then classified as 食べ物+動物.
+- Mixed-input scores: 食べ物 0.9978, 動物 0.9981, 乗り物 0.0000.
 
 ## [0.4] — 2026-12-26 (single-word tests confirmed; mixed-category limitation found)
 
