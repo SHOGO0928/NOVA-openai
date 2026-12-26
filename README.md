@@ -1,3 +1,23 @@
+### NOVA 1.2 — Immediate-repeat-aware generation (implementation committed; user tests pending)
+
+- Added an optional immediate-repeat penalty to `CharacterNeuralGenerator.generate()`. When enabled, it lowers the probability of emitting the exact same character as the previous character and renormalizes probabilities.
+- The parameter defaults to 1.0, so existing 1.0 and 1.1 runners retain their previous behavior.
+- Added `train_text_12.py` (100-sentence corpus, context size 4, hidden size 32, 25 epochs; saves `data/model_1_2.json`), `main_generate_12.py`, and `test_neural_text_12.py`.
+- Main repository commits: model `283db71`, training `eb1d9c1`, runner `29ebcb7`, tests `8c304fd`.
+- User-side tests and training are pending. This is a small sampling adjustment, not a grammar model or semantic-understanding feature.
+
+### NOVA 1.1 — Expanded-context neural generator (user verification completed, 2026-12-26)
+
+- User ran `python -m unittest test_neural_text_11.py`; all 3 tests passed (`Ran 3 tests in 0.005s`, `OK`).
+- Training completed on 100 sentences with a 290-character vocabulary, context size 4, 24 hidden units, and 20 epochs.
+- Loss decreased from 4.9651 to 0.6675; model saved as `data/model_1_1.json`.
+- User tested four prompts:
+  - `こんに` → `こんにちは！今日も一日おつかれさい。`
+  - `ねこ` → `ねこはとてもかわいいね。`
+  - `今日は` → `今日は昨日より少し先まで進められた。`
+  - `プログラミング` → `プログラミングは試しながら善えると安そかね。`
+- The samples show that the generator can produce readable continuations, but some character sequences remain incorrect. They do not demonstrate general Japanese understanding.
+
 ### NOVA 1.1 — Expanded-context neural generator (implementation committed; runtime tests pending)
 
 - Added `neural_text_corpus.py` with 40 additional Japanese sentences, bringing the training corpus to 100 sentences.
