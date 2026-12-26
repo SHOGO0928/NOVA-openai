@@ -1,3 +1,12 @@
+### NOVA 1.1 — Expanded-context neural generator (implementation committed; runtime tests pending)
+
+- Added `neural_text_corpus.py` with 40 additional Japanese sentences, bringing the training corpus to 100 sentences.
+- Added `train_text_11.py` using a four-character context and 24 hidden units; it saves a separate model to `data/model_1_1.json`, preserving the 1.0 model.
+- Added `main_generate_11.py` and `test_neural_text_11.py`.
+- Verification commands: `python -m unittest test_neural_text_11.py`, `python train_text_11.py`, and `python main_generate_11.py`.
+- Implementation commits: corpus `42a311f`, training `3163b53`, runner `9d06758`, tests `9c5f1da`.
+- User-side runtime tests and training are pending. A larger corpus/context is only an experiment and does not guarantee coherent Japanese.
+
 ### NOVA 1.0 — Runtime verification completed (2026-12-26)
 
 - User ran `python -m unittest test_neural_text_10.py`; all 4 tests passed (`Ran 4 tests in 0.002s`, `OK`).
