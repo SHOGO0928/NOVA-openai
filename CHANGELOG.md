@@ -1,3 +1,26 @@
+## [0.8] — 2026-12-26 (context-aware conversation prototype added; testing pending)
+
+### Added
+- Added `main_chat_08.py` to the main NOVA repository.
+- Keeps the latest 10 user/NOVA exchanges in temporary in-memory session history.
+- Adds simple context handling for a greeting followed by “元気？” and a simple status response.
+- Adds `/history` and `/reset` session commands.
+- Added `test_chat_08.py` for greeting follow-up, history length, and reset tests.
+
+### Main repository commits
+- `main_chat_08.py`: `1dc170a`
+- Follow-up history formatting fix: `c139f88`
+- `test_chat_08.py`: `8f47d97`
+
+### Verification
+- Files committed successfully.
+- User has not run the new program or unit tests yet. Runtime verification is pending.
+
+### Limitations
+- Uses the NOVA 0.3 fixed-vocabulary classifier for greeting, gratitude, and farewell.
+- Follow-up handling is a small set of explicit rules, not general language understanding.
+- Conversation history exists only during the current program run and is lost after quitting.
+
 ## [0.7] — 2026-12-26 (three response-selection tests passed)
 
 ### Added
