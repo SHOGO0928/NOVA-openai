@@ -179,3 +179,12 @@ python -m unittest test_chat_08.py
   - `main_generate_09.py`: `a09eee6`
   - `test_text_generator.py`: `39c4c07`
 - This is a small statistical baseline, not a neural language model or semantic understanding system. Outputs may be awkward or nonsensical. The user ran `python -m unittest test_text_generator.py`; all 4 unit tests passed. Interactive generation has launched, but a useful Japanese generation sample is not yet confirmed.
+
+
+### NOVA 0.9.1 — Expanded Japanese Markov corpus (implementation committed; testing pending)
+
+- Expanded the built-in corpus in `text_generator.py` from 15 to 50 short Japanese sentences.
+- Added varied examples about greetings, everyday life, school, programming, animals, food, seasons, and learning.
+- Kept the character-level Markov algorithm unchanged; this increases the sample material but does not add semantic understanding.
+- Main repository commit: `0ebe3ed`.
+- Runtime generation and regression tests for 0.9.1 are pending.
