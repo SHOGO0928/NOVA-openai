@@ -188,3 +188,13 @@ python -m unittest test_chat_08.py
 - Kept the character-level Markov algorithm unchanged; this increases the sample material but does not add semantic understanding.
 - Main repository commit: `0ebe3ed`.
 - Runtime generation and regression tests for 0.9.1 are pending.
+
+
+### NOVA 0.9.2 — Variable-order Markov generation (implementation committed; runtime tests pending)
+
+- Updated the character generator to learn next-character transitions at context lengths 1 through 3.
+- Generation now searches from the longest available context down to shorter contexts when needed, rather than stopping after a failed two-character lookup.
+- Expanded the Japanese sample corpus with additional school, programming, and daily-life examples, including continuations for the user's `プログラミング` test prompt.
+- Updated the interactive runner's version label and added unit tests for context backoff and the programming prompt.
+- Main repository commits: generator `31bf683`, runner `71fd28a`, tests `be29def`, and a follow-up test-fixture correction.
+- Runtime verification is pending. This is still character-level statistical generation, not semantic understanding; more natural output is not guaranteed.
