@@ -72,6 +72,25 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 
 ## Development history
 
+## NOVA 1.2 — User verification completed (2026-12-26)
+
+- User reported all 4 tests in `test_neural_text_12.py` passing.
+- Training completed on 100 sentences with a 290-character vocabulary, context size 4, and hidden size 32.
+- Loss decreased from 4.9945 (epoch 1) to 0.5249 (epoch 25); model saved to `data/model_1_2.json`.
+- User tested `こんに`, `ねこ`, `今日は`, and `プログラミング`. Several continuations were readable, while the cat sample contained character errors.
+- Repeat penalty discourages immediate identical-character repeats only; it does not add grammar or semantic understanding.
+
+## NOVA 1.3 — Longer-repeat-aware generation (implementation committed; user tests pending)
+
+- Added a 150-sentence corpus in `neural_text_corpus_13.py`.
+- Added optional n-gram repetition penalty to the shared character generator. NOVA 1.3 combines it with the existing immediate-character penalty.
+- Added `train_text_13.py` (context size 4, hidden size 40, 25 epochs), `main_generate_13.py`, and `test_neural_text_13.py`.
+- The new model saves separately to `data/model_1_3.json`; earlier model files are preserved.
+- Run: `git pull --rebase origin main`, `python -m unittest test_neural_text_13.py`, `python train_text_13.py`, then `python main_generate_13.py`.
+- Source commits: model `934b8ea`, corpus `4bcf89c`, training `c4c8d2a`, runner `b39bfb0`, tests `bad5791`.
+- User-side tests and training are pending. Repetition penalties change sampling probabilities; they do not guarantee better grammar or meaning.
+
+
 ### NOVA 0.1 — XOR learning
 
 - Implemented a small neural network from scratch in plain Python.
