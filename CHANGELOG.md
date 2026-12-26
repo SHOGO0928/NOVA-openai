@@ -293,6 +293,40 @@ Result: 6/6 correct (100%) on the prepared test set.
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
+## [1.3.0] — 2026-12-26 (implementation committed; user tests pending)
+
+### Added
+- Added `neural_text_corpus_13.py`, extending the 100-sentence 1.1/1.2 corpus with 50 additional Japanese sentences (150 total).
+- Added optional n-gram repetition penalty to `CharacterNeuralGenerator`. NOVA 1.3 applies both immediate-character and trigram-repeat penalties during generation.
+- Added `train_text_13.py` using context size 4, hidden size 40, 25 epochs, and a separate output file `data/model_1_3.json`.
+- Added `main_generate_13.py` and `test_neural_text_13.py`.
+
+### Main repository commits
+- Model: `934b8ea`
+- Corpus: `4bcf89c`
+- Training: `c4c8d2a`
+- Runner: `b39bfb0`
+- Tests: `bad5791`
+
+### Verification
+- GitHub source files committed successfully.
+- User-side unit tests, training, and interactive generation are pending.
+
+### Notes
+- The n-gram penalty lowers the probability of a character that would recreate a previously seen character sequence in the current generated text.
+- This sampling control does not add grammar rules, semantic understanding, or guarantee more natural output.
+- Earlier trained model files remain separate and are not overwritten.
+
+## [1.2.0] — 2026-12-26 (user verification completed)
+
+### Verification
+- User reported all 4 tests in `test_neural_text_12.py` passing.
+- Training completed on 100 sentences with a 290-character vocabulary, context size 4, and hidden size 32.
+- Loss decreased from 4.9945 to 0.5249 over 25 epochs; saved `data/model_1_2.json`.
+- User supplied four generation samples for `こんに`, `ねこ`, `今日は`, and `プログラミング`. Several outputs were readable, though the cat sample included character errors.
+- This confirms basic training and sample generation only, not general Japanese understanding.
+
+
 ## [0.5] — 2026-12-26 (short-text multi-label tests verified)
 
 ### Added
