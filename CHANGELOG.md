@@ -1,3 +1,25 @@
+## [1.5.0] — 2026-12-26 (expanded-context implementation committed; user tests pending)
+
+### Added
+- Added a 190-sentence corpus in `neural_text_corpus_15.py`, extending the 150-sentence NOVA 1.3 corpus with 40 additional Japanese examples.
+- Added `train_text_15.py` using context size 6, hidden size 48, 30 epochs, and a separate output file `data/model_1_5.json`.
+- Added `main_generate_15.py`, using top-k=8 with the existing immediate-repeat and trigram-repeat penalties.
+- Added `test_neural_text_15.py` for corpus size, probability normalization, six-character context, training, save/load, and generation.
+
+### Main repository commits
+- Corpus: `ed2950a530d7a07652b114a4c2fc973b219bc16a`
+- Trainer: `b8400e659543ab8f760d5f5a22554f4941c7e277`
+- Runner: `149afa4adb0ef197f2bc48b06d778d0f28f1f31c`
+- Tests: `d1dd4c51470151ef089ff9ac7ca51e8e8f8d96bd`
+
+### Verification
+- GitHub source commits succeeded.
+- User-side unit tests, model training, and interactive generation are pending.
+
+### Notes
+- NOVA 1.5 saves to `data/model_1_5.json`; earlier model files are not overwritten.
+- A six-character context and larger hidden layer may help use more local context, but do not guarantee better grammar, coherent output, or semantic understanding.
+
 ## [1.4.0] — 2026-12-26 (top-k sampling implementation committed; user tests pending)
 
 ### Added
