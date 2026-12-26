@@ -190,14 +190,14 @@ python -m unittest test_chat_08.py
 - Runtime generation and regression tests for 0.9.1 are pending.
 
 
-### NOVA 0.9.2 — Variable-order Markov generation (implementation committed; runtime tests pending)
+### NOVA 0.9.2 — Variable-order Markov generation (6 unit tests passed)
 
 - Updated the character generator to learn next-character transitions at context lengths 1 through 3.
 - Generation now searches from the longest available context down to shorter contexts when needed, rather than stopping after a failed two-character lookup.
 - Expanded the Japanese sample corpus with additional school, programming, and daily-life examples, including continuations for the user's `プログラミング` test prompt.
 - Updated the interactive runner's version label and added unit tests for context backoff and the programming prompt.
 - Main repository commits: generator `31bf683`, runner `71fd28a`, tests `be29def`, and a follow-up test-fixture correction.
-- Runtime verification is pending. This is still character-level statistical generation, not semantic understanding; more natural output is not guaranteed.
+- The user ran `python -m unittest test_text_generator.py`; all 6 tests passed (`Ran 6 tests ... OK`). This is still character-level statistical generation, not semantic understanding; more natural output is not guaranteed.
 
 
 #### NOVA 0.9.2 — Interactive sample check
@@ -208,4 +208,4 @@ The user ran the interactive generator and checked four starting phrases:
 - `プログラミング` → `プログラミングは試しながら覚えるといいね。`
 - `今日は` → `今日は少し疲れたかな？`
 
-All four produced continuations that were readable in these samples. In particular, the programming prompt now continued instead of returning only the input. This is limited sample evidence, not proof of general language understanding. Unit-test execution has not yet been reported.
+All four produced continuations that were readable in these samples. In particular, the programming prompt now continued instead of returning only the input. This is limited sample evidence, not proof of general language understanding. The user subsequently ran `python -m unittest test_text_generator.py`; all 6 tests passed (`Ran 6 tests ... OK`).
