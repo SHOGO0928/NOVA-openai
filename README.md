@@ -1,4 +1,4 @@
-
+### NOVA 1.0 — User verification completed (2026-12-26)\n\n- `python -m unittest test_neural_text_10.py`: all 4 tests passed (`Ran 4 tests in 0.002s`, `OK`).\n- `python train_text_10.py`: training completed on 60 sentences and a 214-character vocabulary over 25 epochs. Loss decreased from 4.9045 to 0.8463; model saved as `data/model_1_0.json`.\n- `python main_generate_10.py`: user tested `こんにちは`, `ねこ`, and `今日は`. The model generated continuations; some were readable and some were awkward, as expected for a tiny character-level model.\n- These checks confirm basic operation and a few samples, not general Japanese comprehension.\n\n
 
 ### NOVA 1.0 — First neural text-generation experiment (implementation committed; testing pending)
 
