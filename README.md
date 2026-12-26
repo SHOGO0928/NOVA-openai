@@ -97,23 +97,39 @@ This version remains a small character-pattern classifier, not general Japanese 
 
 The tokenizer still recognizes only its fixed vocabulary. This experiment does not yet provide general Japanese language understanding.
 
-### NOVA 0.6 — Japanese phrase-pattern experiment (implementation added; tests pending)\n\n- Added `phrase_features.py` with 12 known noun features, 6 selected verb features (`いる`, `食べる`, `乗る`, `好き`, `鳴く`, `走る`), and 3 particle features (`が`, `を`, `に`).\n- Added `train_phrases.py` with 36 examples: 12 noun-only examples and two simple phrase templates for each noun, based on its category.\n- Added `main_phrases.py` for interactive inference.\n- Saves the model separately as `data/model_0_6.json`; 0.5 and earlier model files are not overwritten.\n- Main repository commits: `phrase_features.py` (`1653515`), `train_phrases.py` (`933b766`), and `main_phrases.py` (`325c515`).\n- Added README instructions and test phrases. Training and user inference verification are pending.\n- Important limitation: this uses fixed known nouns and selected string features. It is a phrase-pattern classifier, not a general Japanese parser or semantic language model.\n\n## Current status — 2026-12-26
+### NOVA 0.6 — Japanese phrase-pattern experiment (six user tests passed)
+
+- Added `phrase_features.py` with 12 known noun features, 6 selected verb features (`いる`, `食べる`, `乗る`, `好き`, `鳴く`, `走る`), and 3 particle features (`が`, `を`, `に`).
+- Added `train_phrases.py` with 36 examples: 12 noun-only examples and two simple phrase templates per noun, based on its category.
+- Added `main_phrases.py` for interactive inference.
+- Saves the model separately as `data/model_0_6.json`; 0.5 and earlier model files are not overwritten.
+- Main repository commits: `phrase_features.py` (`1653515`), `train_phrases.py` (`933b766`), and `main_phrases.py` (`325c515`).
+- User trained and tested the model. All six prepared sample phrases were classified correctly:
+  - `ねこがいる` → 動物 (0.9993)
+  - `りんごを食べる` → 食べ物 (0.9998)
+  - `でんしゃにのる` → 乗り物 (0.9861)
+  - `いぬがなく` → 動物 (0.9954)
+  - `くるまが走る` → 乗り物 (0.9995)
+  - `パンが好き` → 食べ物 (0.9989)
+- Prepared test result: 6/6 correct (100%).
+- Important limitation: this uses fixed known nouns and selected verb/particle string features. It is a phrase-pattern classifier, not a general Japanese parser or semantic language model.
+
+## Current status — 2026-12-26
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
-- **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern source files committed; model training and user tests are pending.
+- **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern model trained; all six prepared user tests passed (6/6).
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
 
 ## Next steps
 
-1. In Codespaces, run `git pull --rebase origin main`.
-2. Run `python train_words.py` and wait for the training checks.
-3. Run `python main_words.py`.
-4. Consider the next milestone: improve recognition beyond the fixed 12-word vocabulary, with careful tests for unknown words and short Japanese phrases.
-5. Keep the current 0.5 model as a preserved baseline before experimenting with a larger vocabulary or sentence features.
+1. In Codespaces, run `git pull --rebase origin main` before the next development change.
+2. Keep the 0.6 phrase-pattern model as a verified baseline.
+3. Plan the next experiment: test unfamiliar word combinations and unknown words, then decide whether to expand the vocabulary or improve phrase features.
+4. Continue preserving earlier model files so experiments can be compared.
 
 ## Working principles
 
