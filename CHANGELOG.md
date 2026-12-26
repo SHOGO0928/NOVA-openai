@@ -1,3 +1,32 @@
+## [0.6] — 2026-12-26 (six phrase-pattern tests passed)
+
+### Added
+- Added `phrase_features.py` with fixed noun, verb, and particle features.
+- Added `train_phrases.py` with 36 training examples and a separate model file, `data/model_0_6.json`.
+- Added `main_phrases.py` for phrase-pattern inference.
+- Preserved all earlier model files.
+
+### Commits
+- `phrase_features.py`: `1653515`
+- `train_phrases.py`: `933b766`
+- `main_phrases.py`: `325c515`
+
+### User verification
+All six prepared sample phrases were tested successfully:
+- `ねこがいる` → 動物 (0.9993)
+- `りんごを食べる` → 食べ物 (0.9998)
+- `でんしゃにのる` → 乗り物 (0.9861)
+- `いぬがなく` → 動物 (0.9954)
+- `くるまが走る` → 乗り物 (0.9995)
+- `パンが好き` → 食べ物 (0.9989)
+
+Result: 6/6 correct (100%) on the prepared test set.
+
+### Limitations
+- The experiment recognizes only the fixed 12-word noun vocabulary and six selected verbs / three particles.
+- The training data uses a small set of category-specific phrase templates. Passing these tests does not demonstrate general Japanese grammar understanding or broad semantic understanding.
+- Further testing with unfamiliar combinations and unknown words is needed before drawing broader conclusions.
+
 # NOVA-openai — Changelog
 
 All notable NOVA project changes are recorded here in reverse chronological order.
