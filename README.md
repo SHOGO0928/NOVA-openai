@@ -41,24 +41,33 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 - Published the updated web interface with GitHub Pages.
 - Confirmed that the web app correctly returned the expected AND, OR, and XOR results for inputs `0,1` and `1,1`.
 
+### NOVA 0.3 — First Japanese text-pattern classifier (implementation started)
+
+- Added `text_features.py` with a fixed Japanese character vocabulary and a character-presence encoder.
+- Added a tiny nine-example dataset with three labels: あいさつ, 感謝, and 別れ.
+- Updated `train.py` for a 38-character input vector, 12 hidden neurons, and 3 output labels.
+- Updated `main.py` to accept short Japanese text and display the predicted category and scores.
+- Updated `index.html` to provide a text input interface using the same vocabulary and neural-network inference.
+- Preserved the trained NOVA 0.2 model as `data/model_0_2.json` before changing the active model format.
+- **Verification still pending:** the user needs to pull the changes, train the 0.3 model, and test the Python and web versions.
+
+This is character-pattern classification, not general Japanese understanding or a conversational language model.
+
 ## Current status — 2026-12-26
 
-- Current implementation version: **NOVA 0.2**.
-- AND, OR, and XOR learning works in the Python training test.
-- The GitHub Pages web version has been opened and tested successfully.
-- The main project repository is: https://github.com/SHOGO0928/NOVA
-- The web app is: https://shogo0928.github.io/NOVA/
-- During the model publishing check, `git status --short` showed only an untracked `__pycache__/` directory; `data/model.json` was tracked and `git diff -- data/model.json` was empty. The web app nevertheless showed the expected 0.2 outputs.
+- Current implementation work: **NOVA 0.3 (training and runtime verification pending)**.
+- Previous verified version: **NOVA 0.2**.
+- Main implementation repository: https://github.com/SHOGO0928/NOVA
+- Web app: https://shogo0928.github.io/NOVA/
+- Development history and changelog are maintained in this repository.
 
-## Next milestone — NOVA 0.3
+## Next steps
 
-Planned direction:
-
-- Begin learning simple text patterns or small symbol-based inputs.
-- Decide on a tiny, clearly defined training dataset.
-- Keep the implementation understandable and build it incrementally.
-- Test the learned behavior in Python first, then expose it in the web interface.
-- Record each milestone, experiment, result, and issue in this repository.
+1. In Codespaces, run `git pull --rebase origin main`.
+2. Run `python train.py` and check the training example classifications.
+3. Run `python main.py` and try `こんにちは`, `ありがとう`, and `またね`.
+4. Check the GitHub Pages web app after the new model has been committed and deployed.
+5. Record the actual test results and any fixes here.
 
 ## Working principles
 
