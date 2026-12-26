@@ -41,7 +41,7 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 - Published the updated web interface with GitHub Pages.
 - Confirmed that the web app correctly returned the expected AND, OR, and XOR results for inputs `0,1` and `1,1`.
 
-### NOVA 0.3 — First Japanese text-pattern classifier (implementation started)
+### NOVA 0.3 — First Japanese text-pattern classifier (Python training and CLI verified)
 
 - Added `text_features.py` with a fixed Japanese character vocabulary and a character-presence encoder.
 - Added a tiny nine-example dataset with three labels: あいさつ, 感謝, and 別れ.
@@ -49,14 +49,18 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 - Updated `main.py` to accept short Japanese text and display the predicted category and scores.
 - Updated `index.html` to provide a text input interface using the same vocabulary and neural-network inference.
 - Preserved the trained NOVA 0.2 model as `data/model_0_2.json` before changing the active model format.
-- **Verification still pending:** the user needs to pull the changes, train the 0.3 model, and test the Python and web versions.
+- Ran `git pull --rebase origin main` successfully in Codespaces and trained the 0.3 model with `python train.py`.
+- Training checks reported high scores for several phrases, including `こんにちは` (0.9976), `おはよう` (0.9946), `ありがとう` (0.9980), `ありがと` (0.9966), and `どうも` (0.9950).
+- The training-check line for `こんばんは` showed 0.4900, but the separate CLI inference test returned the correct label with a score of 0.9969; this discrepancy is worth reviewing later.
+- Ran `python main.py` and confirmed: `こんにちは` → あいさつ (0.9976), `こんばんは` → あいさつ (0.9969), and `ありがとう` → 感謝 (0.9980).
+- **Still pending:** verify the browser version on GitHub Pages after confirming the trained model file is committed and deployed.
 
 This is character-pattern classification, not general Japanese understanding or a conversational language model.
 
 ## Current status — 2026-12-26
 
-- Current implementation work: **NOVA 0.3 (training and runtime verification pending)**.
-- Previous verified version: **NOVA 0.2**.
+- Current implementation work: **NOVA 0.3 (Python training and CLI verification successful; browser verification pending)**.
+- Previous milestone: **NOVA 0.2**.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -64,10 +68,10 @@ This is character-pattern classification, not general Japanese understanding or 
 ## Next steps
 
 1. In Codespaces, run `git pull --rebase origin main`.
-2. Run `python train.py` and check the training example classifications.
-3. Run `python main.py` and try `こんにちは`, `ありがとう`, and `またね`.
-4. Check the GitHub Pages web app after the new model has been committed and deployed.
-5. Record the actual test results and any fixes here.
+2. Review the `こんばんは` training-check score discrepancy (0.4900 in the training check versus 0.9969 in CLI inference).
+3. Confirm the generated `data/model.json` is committed to the main repository.
+4. Check the GitHub Pages web app with Japanese inputs.
+5. Record browser verification and any fixes here.
 
 ## Working principles
 
