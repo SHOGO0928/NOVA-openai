@@ -2,30 +2,44 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
-## [0.4] — 2026-12-26 (initial implementation; tests pending)
+## [0.4.1] — 2026-12-26 (multi-label implementation; tests pending)
+
+### Added / Changed
+- Updated `train_words.py` to generate 78 examples: all 12 single words and all 66 possible two-word combinations.
+- Uses multi-hot target vectors so combined inputs can activate more than one category.
+- Updated `main_words.py` to display every category whose score is at least 0.5.
+- Saves the new model separately as `data/model_0_4_1.json`, leaving the earlier `data/model_0_4.json` untouched.
+
+### Commits
+- Training update: `b350ce5`
+- Multi-label runner update: `22ae602`
+- Model path syntax fix: `718912b`
+
+### Verification
+- Code has been committed to the main repository.
+- Training and inference using the 0.4.1 model have not yet been tested in Codespaces.
+- Next tests: train the model, then verify `りんご`, `ねこ`, `でんしゃ`, and `りんごねこ`. The mixed input should show both 食べ物 and 動物.
+
+## [0.4] — 2026-12-26 (single-word tests confirmed; mixed-category limitation found)
 
 ### Added
 - Added `word_features.py` with a fixed 12-word Japanese vocabulary.
 - Added longest-match tokenization for known words in Japanese text without requiring spaces.
 - Added a 12-feature binary word-presence encoder.
-- Added three training categories: 食べ物, 動物, and 乗り物.
-- Added `train_words.py` to train a separate word-category model.
-- Added `main_words.py` for interactive command-line classification.
-- The 0.4 model is saved separately as `data/model_0_4.json`, preserving the 0.3 model.
+- Added three categories: 食べ物, 動物, and 乗り物.
+- Added `train_words.py` and `main_words.py` for training and CLI inference.
+- Saved the first word model separately as `data/model_0_4.json`.
 
-### Implementation commits
-- `word_features.py`: `9411db5`
-- `train_words.py`: `9fd61ff`
-- `main_words.py`: `4f2cb4e`
+### Verified
+- User successfully ran training and CLI inference.
+- `ねこ` → 動物 (0.9961)
+- `りんご` → 食べ物 (0.9953)
+- `でんしゃ` → 乗り物 (0.9958)
+- Combined input `りんごねこ` produced high scores for both 食べ物 (0.8290) and 動物 (0.7854), but the runner displayed only one selected category. This prompted the 0.4.1 multi-label update.
 
-### Verification status
-- Source files were successfully committed to the main NOVA repository.
-- Training, model saving, CLI inference, multi-word tokenization, and unknown-word handling still require testing in Codespaces.
-- Do not mark NOVA 0.4 complete until those tests have been run and their results recorded.
-
-### Limitations
+### Notes
 - The tokenizer only recognizes entries in a small fixed vocabulary; it is not a general Japanese tokenizer.
-- The classifier learns a few word-to-category patterns. It does not understand arbitrary word meanings or generate conversation.
+- The classifier does not understand arbitrary words or generate conversation.
 
 ## [0.3] — 2026-12-26 (Python, CLI, and browser loading verified)
 
@@ -60,11 +74,11 @@ All notable NOVA project changes are recorded here in reverse chronological orde
 ### Changed
 - Network architecture: 2 input values, 6 hidden neurons, 3 output values.
 - Training configuration: 15,000 epochs, learning rate 0.8.
-- Updated `train.py`, `main.py`, `index.html`, and `README.md` in the main NOVA repository.
+- Updated `train.py`, `main.py`, `index.html`, and `README.md` in the main `SHOGO0928/NOVA` repository.
 - Reported final training loss: approximately `0.000019`.
 
 ### Verified
-- Python training produced the expected AND / OR / XOR behavior for all four input combinations.
+- Python training produced the expected AND / OR / XOR behavior for all four binary input combinations.
 - GitHub Pages web app returned expected results for tested inputs.
 
 ## [0.1] — Initial version
