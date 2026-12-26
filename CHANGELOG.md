@@ -1,4 +1,21 @@
-## [0.7] — 2026-12-26 (response selection prototype added; testing pending)
+## [0.7] — 2026-12-26 (three response-selection tests passed)
+
+### Added
+- Added `main_chat.py` to the main NOVA repository (commit `d2bfd96`).
+- Loads the existing NOVA 0.3 model from `data/model.json` and predicts one of three categories: あいさつ, 感謝, or 別れ.
+- Selects a prepared response from the predicted category, with a confidence threshold and fallback message.
+
+### User verification
+- `こんにちは` → あいさつ (0.9976) → 「やあ！今日はどうしたの？」
+- `ありがとう` → 感謝 (0.9980) → 「役に立ててよかった！」
+- `さようなら` → 別れ (0.9962) → 「じゃあね！」
+- All three prepared CLI tests passed (3/3).
+
+### Limitations
+- The classifier uses the fixed character vocabulary and three categories from NOVA 0.3.
+- Replies are selected from a small predefined set. NOVA does not yet generate arbitrary sentences or answer unrestricted questions.
+
+## [0.7] — 2026-12-26 (response selection prototype; see verification above)
 
 ### Added
 - Added `main_chat.py` to the main NOVA repository.
@@ -12,7 +29,7 @@
 
 ### Verification
 - Implementation is committed.
-- User runtime tests are pending; do not mark 0.7 as verified until the user runs it.
+- User verified three prepared CLI tests successfully (3/3).
 
 ### Limitations
 - The classifier uses the fixed character vocabulary and three categories from NOVA 0.3.
