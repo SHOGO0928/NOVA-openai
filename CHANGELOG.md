@@ -2,10 +2,26 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order. Dates are based on the development notes available at the time this file was created.
 
-## [Unreleased]
+## [0.3] — 2026-12-26 (implementation started; verification pending)
 
-- Planned: NOVA 0.3, exploring simple text-pattern or symbol-based learning.
-- No NOVA 0.3 implementation changes have been made yet.
+### Added
+- Added `text_features.py` with a fixed Japanese character vocabulary and a binary character-presence encoder.
+- Added nine short training phrases across three categories: あいさつ, 感謝, and 別れ.
+- Added a text-classification training configuration with 38 input features, 12 hidden neurons, and 3 output classes.
+- Added a Japanese text input experience to the browser UI.
+- Preserved the NOVA 0.2 trained model in `data/model_0_2.json`.
+
+### Changed
+- Reworked `train.py` to train the text-pattern classifier.
+- Reworked `main.py` to accept text and show the predicted category with scores.
+- Reworked `index.html` to encode text and run the trained network in the browser.
+- Updated the main NOVA README to describe version 0.3.
+
+### Verification status
+- The small network configuration was tested in a local development simulation against the nine training phrases; all nine were classified into their intended categories in that simulation.
+- The GitHub implementation files have been committed.
+- **Still pending:** run the actual repository's `python train.py`, verify `python main.py`, commit the generated 0.3 `data/model.json`, and test the deployed web app.
+- This version is a limited character-pattern classifier, not general language understanding.
 
 ## [0.2] — 2026-12-26
 
