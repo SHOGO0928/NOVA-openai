@@ -1,3 +1,24 @@
+## [0.9] — 2026-12-26 (character Markov generation experiment added; testing pending)
+
+### Added
+- Added `text_generator.py`, which learns character transitions from a small built-in Japanese sample corpus and samples a continuation from a two-character context.
+- Added `main_generate_09.py` for interactive generation with an optional starting phrase.
+- Added `test_text_generator.py` for basic behavior checks.
+
+### Main repository commits
+- `text_generator.py`: `7ccf785`
+- `main_generate_09.py`: `a09eee6`
+- `test_text_generator.py`: `39c4c07`
+
+### Verification
+- Implementation files committed successfully.
+- Runtime generation and unit tests have not yet been run by the user.
+
+### Limitations
+- This is a character-level Markov-chain experiment, not a neural language model.
+- It learns local character-following patterns from a tiny fixed corpus; it does not understand meaning or answer arbitrary questions.
+- Generated text can be repetitive, awkward, or nonsensical.
+
 ## [0.8] — 2026-12-26 (context-aware conversation prototype added; testing pending)
 
 ### Added
