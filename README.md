@@ -97,12 +97,12 @@ This version remains a small character-pattern classifier, not general Japanese 
 
 The tokenizer still recognizes only its fixed vocabulary. This experiment does not yet provide general Japanese language understanding.
 
-## Current status — 2026-12-26
+### NOVA 0.6 — Japanese phrase-pattern experiment (implementation added; tests pending)\n\n- Added `phrase_features.py` with 12 known noun features, 6 selected verb features (`いる`, `食べる`, `乗る`, `好き`, `鳴く`, `走る`), and 3 particle features (`が`, `を`, `に`).\n- Added `train_phrases.py` with 36 examples: 12 noun-only examples and two simple phrase templates for each noun, based on its category.\n- Added `main_phrases.py` for interactive inference.\n- Saves the model separately as `data/model_0_6.json`; 0.5 and earlier model files are not overwritten.\n- Main repository commits: `phrase_features.py` (`1653515`), `train_phrases.py` (`933b766`), and `main_phrases.py` (`325c515`).\n- Added README instructions and test phrases. Training and user inference verification are pending.\n- Important limitation: this uses fixed known nouns and selected string features. It is a phrase-pattern classifier, not a general Japanese parser or semantic language model.\n\n## Current status — 2026-12-26
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
-- **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).
+- **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern source files committed; model training and user tests are pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
