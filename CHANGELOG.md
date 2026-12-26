@@ -1,3 +1,15 @@
+## [0.9.2] — 2026-12-26 (six unit tests and four interactive samples verified)
+
+### Verification
+- User ran `python -m unittest test_text_generator.py`: 6 tests passed (`Ran 6 tests ... OK`).
+- Four interactive prompts produced readable continuations:
+  - `ねこ` → `ねこが窓の外を眺めていたの？`
+  - `学校` → `学校で勉強したよ。また明日話そうね！`
+  - `プログラミング` → `プログラミングは試しながら覚えるといいね。`
+  - `今日は` → `今日は少し疲れたかな？`
+- The previously unproductive `プログラミング` seed now produced a continuation in this sample run.
+- These checks validate the current automated test suite and a small qualitative sample only; they do not demonstrate general language understanding.
+
 ## [0.9.2] — 2026-12-26 (interactive samples and 6 unit tests passed)
 
 ### Verification update
