@@ -114,12 +114,22 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - Prepared test result: 6/6 correct (100%).
 - Important limitation: this uses fixed known nouns and selected verb/particle string features. It is a phrase-pattern classifier, not a general Japanese parser or semantic language model.
 
+### NOVA 0.7 — Response selection prototype (implementation added; testing pending)
+
+- Added `main_chat.py` in the main NOVA repository (commit `d2bfd96`).
+- Loads the existing NOVA 0.3 character-pattern model in `data/model.json`.
+- Uses its predicted category (あいさつ, 感謝, or 別れ) to select one of several prepared Japanese replies.
+- Includes a confidence threshold and a fallback when the prediction is uncertain.
+- This is a response-selection prototype, not open-ended text generation or general question answering.
+- User testing is pending.
+
 ## Current status — 2026-12-26
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
 - **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern model trained; all six prepared user tests passed (6/6).
+- **0.7:** Response-selection prototype added; user testing is pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
