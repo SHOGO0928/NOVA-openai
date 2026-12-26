@@ -124,7 +124,7 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - User tested three prepared inputs successfully: `こんにちは` → あいさつ (0.9976), `ありがとう` → 感謝 (0.9980), and `さようなら` → 別れ (0.9962). Each produced a reply from the expected category.
 - Prepared CLI test result: 3/3 correct.
 
-### NOVA 0.8 — Context-aware conversation prototype (implementation added; testing pending)
+### NOVA 0.8 — Context-aware conversation prototype (conversation flow user-tested)
 
 - Added `main_chat_08.py` in the main NOVA repository (commit `1dc170a`).
 - Added `test_chat_08.py` with basic unit tests (commit `8f47d97`).
@@ -133,7 +133,7 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - Adds `/history` to display the current session and `/reset` to clear it.
 - Uses the existing NOVA 0.3 classifier for the three known categories; follow-up handling uses explicit small rules.
 - History is not saved after quitting. This is not general conversational understanding or persistent chat storage.
-- User runtime testing and unit-test execution are pending.
+- User confirmed the greeting → status question → status reply flow. The /history and /reset commands and unit tests still need separate verification.
 
 Run:
 ```bash
@@ -167,3 +167,15 @@ python -m unittest test_chat_08.py
 - Keep source code and the live web app in the main `NOVA` repository.
 - Use this `NOVA-openai` repository as the chronological project journal.
 - Maintain both this overview and the [changelog](./CHANGELOG.md) as the project evolves.
+
+
+### NOVA 0.9 — Character Markov text-generation experiment (implementation added; testing pending)
+
+- Added `text_generator.py` to the main NOVA repository. It builds a character-level Markov transition table from a small built-in Japanese sample corpus.
+- Added `main_generate_09.py` for interactive generation from an optional starting phrase.
+- Added `test_text_generator.py` with basic tests for seed preservation, output length, random starts, and zero-length output.
+- Main repository commits:
+  - `text_generator.py`: `7ccf785`
+  - `main_generate_09.py`: `a09eee6`
+  - `test_text_generator.py`: `39c4c07`
+- This is a small statistical baseline, not a neural language model or semantic understanding system. Outputs may be awkward or nonsensical. Runtime and unit-test verification are pending.
