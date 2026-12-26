@@ -53,7 +53,7 @@ This version remains a small character-pattern classifier, not general Japanese 
 - A combined input `りんごねこ` produced high scores for both 食べ物 (0.8290) and 動物 (0.7854), but the old CLI still selected only one top category. This exposed the need for multi-label output.
 - The tokenizer's detected-word display for `ねこ` appeared as `12 Z` in the user's pasted terminal output; the source uses Japanese token strings, so this display should be checked if it persists.
 
-### NOVA 0.5 — Short-text word-count classifier (implementation committed; tests pending)
+### NOVA 0.5 — Short-text word-count classifier (initial tests passed; extended tests pending)
 
 - Added `sentence_features.py`, which converts recognized words into a count vector capped at 3 per word.
 - Added `train_sentences.py`, training on all combinations-with-replacement of 1, 2, and 3 known words (454 examples) with multi-hot category targets.
@@ -64,8 +64,13 @@ This version remains a small character-pattern classifier, not general Japanese 
   - `train_sentences.py`: `2562946`
   - `main_sentences.py`: `9618844`
   - `README.md`: `0e347bd`
-- User testing is pending. In Codespaces, run `git pull --rebase origin main`, then `python train_sentences.py`, followed by `python main_sentences.py`.
-- Suggested checks: `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
+- User ran `python main_sentences.py` and confirmed these initial inference results:
+  - `ねこでんしゃ` → 動物+乗り物 (0.9996, 0.9994)
+  - `りんご` → 食べ物 (1.0000)
+  - `ねこ` → 動物 (0.9999; the pasted detected-token text appeared garbled, so the display should be checked if it persists)
+  - `でんしゃ` → 乗り物 (0.9999)
+  - `パンバナナ` (pasted as `パンナナ`) → 食べ物 (1.0000), with both intended words apparently detected
+- The three-category test `りんご、ねこ、でんしゃ` has not yet been reported.
 - Limitation: this is a bag-of-words-style classifier. It recognizes only the fixed vocabulary and ignores word order, particles, and punctuation; it does not understand grammar or full sentence meaning.
 
 ### NOVA 0.4.1 — Multi-label word-category improvement (verified)
@@ -95,7 +100,7 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
-- **0.5:** Short-text word-count features, 1–3 word training combinations, and a new CLI runner committed; training and inference tests pending.
+- **0.5:** Initial short-text inference tests passed: `ねこでんしゃ` → 動物+乗り物; single-word categories and a two-food input also classified correctly. Three-category test remains pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -105,8 +110,8 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 1. In Codespaces, run `git pull --rebase origin main`.
 2. Run `python train_words.py` and wait for the training checks.
 3. Run `python main_words.py`.
-4. Test NOVA 0.5 in Codespaces using `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
-5. Check how repeated words and unknown vocabulary are handled before expanding the vocabulary.
+4. Test a three-category input such as `りんごねこでんしゃ`.
+5. Check whether the garbled detected-word display for `ねこ` is present in the actual terminal or only in copied/OCR text.
 
 ## Working principles
 
