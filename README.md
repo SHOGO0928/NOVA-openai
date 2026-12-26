@@ -53,6 +53,21 @@ This version remains a small character-pattern classifier, not general Japanese 
 - A combined input `りんごねこ` produced high scores for both 食べ物 (0.8290) and 動物 (0.7854), but the old CLI still selected only one top category. This exposed the need for multi-label output.
 - The tokenizer's detected-word display for `ねこ` appeared as `12 Z` in the user's pasted terminal output; the source uses Japanese token strings, so this display should be checked if it persists.
 
+### NOVA 0.5 — Short-text word-count classifier (implementation committed; tests pending)
+
+- Added `sentence_features.py`, which converts recognized words into a count vector capped at 3 per word.
+- Added `train_sentences.py`, training on all combinations-with-replacement of 1, 2, and 3 known words (454 examples) with multi-hot category targets.
+- Added `main_sentences.py` for short-text inference.
+- Saves the new model as `data/model_0_5.json`, preserving the 0.4 and 0.4.1 models.
+- Main repository commits:
+  - `sentence_features.py`: `48067f0`
+  - `train_sentences.py`: `2562946`
+  - `main_sentences.py`: `9618844`
+  - `README.md`: `0e347bd`
+- User testing is pending. In Codespaces, run `git pull --rebase origin main`, then `python train_sentences.py`, followed by `python main_sentences.py`.
+- Suggested checks: `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
+- Limitation: this is a bag-of-words-style classifier. It recognizes only the fixed vocabulary and ignores word order, particles, and punctuation; it does not understand grammar or full sentence meaning.
+
 ### NOVA 0.4.1 — Multi-label word-category improvement (verified)
 
 - Updated `train_words.py` to train on all 12 single-word examples and all 66 two-word combinations.
@@ -80,6 +95,7 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
+- **0.5:** Short-text word-count features, 1–3 word training combinations, and a new CLI runner committed; training and inference tests pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -89,8 +105,8 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 1. In Codespaces, run `git pull --rebase origin main`.
 2. Run `python train_words.py` and wait for the training checks.
 3. Run `python main_words.py`.
-4. Keep expanding the vocabulary and test combinations beyond the current two-word training set.
-5. Consider a next milestone for short sentence classification, while keeping the limits of the fixed vocabulary clear.
+4. Test NOVA 0.5 in Codespaces using `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
+5. Check how repeated words and unknown vocabulary are handled before expanding the vocabulary.
 
 ## Working principles
 
