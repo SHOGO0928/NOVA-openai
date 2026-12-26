@@ -1,4 +1,4 @@
-## [0.9] — 2026-12-26 (character Markov generation experiment added; testing pending)
+## [0.9] — 2026-12-26 (character Markov generation experiment; 4 unit tests passed)
 
 ### Added
 - Added `text_generator.py`, which learns character transitions from a small built-in Japanese sample corpus and samples a continuation from a two-character context.
@@ -12,7 +12,8 @@
 
 ### Verification
 - Implementation files committed successfully.
-- Runtime generation and unit tests have not yet been run by the user.
+- User ran `python -m unittest test_text_generator.py`; all 4 unit tests passed (`Ran 4 tests ... OK`).
+- Interactive program launch was confirmed. A useful Japanese output sample has not yet been verified.
 
 ### Limitations
 - This is a character-level Markov-chain experiment, not a neural language model.
