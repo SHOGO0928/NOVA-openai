@@ -124,6 +124,24 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - User tested three prepared inputs successfully: `こんにちは` → あいさつ (0.9976), `ありがとう` → 感謝 (0.9980), and `さようなら` → 別れ (0.9962). Each produced a reply from the expected category.
 - Prepared CLI test result: 3/3 correct.
 
+### NOVA 0.8 — Context-aware conversation prototype (implementation added; testing pending)
+
+- Added `main_chat_08.py` in the main NOVA repository (commit `1dc170a`).
+- Added `test_chat_08.py` with basic unit tests (commit `8f47d97`).
+- Keeps up to 10 user/NOVA exchanges in temporary memory during one run.
+- Uses conversation state for a simple follow-up sequence: greeting → “元気？” → a simple status reply.
+- Adds `/history` to display the current session and `/reset` to clear it.
+- Uses the existing NOVA 0.3 classifier for the three known categories; follow-up handling uses explicit small rules.
+- History is not saved after quitting. This is not general conversational understanding or persistent chat storage.
+- User runtime testing and unit-test execution are pending.
+
+Run:
+```bash
+git pull --rebase origin main
+python main_chat_08.py
+python -m unittest test_chat_08.py
+```
+
 ## Current status — 2026-12-26
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
@@ -131,16 +149,16 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
 - **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern model trained; all six prepared user tests passed (6/6).
 - **0.7:** Response-selection prototype tested by the user; all three prepared CLI tests passed (3/3).
+- **0.8:** Context-aware conversation prototype and basic unit tests added; execution and user tests pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
 
 ## Next steps
 
-1. In Codespaces, run `git pull --rebase origin main` before the next development change.
-2. Keep the 0.6 phrase-pattern model as a verified baseline.
-3. Plan the next experiment: test unfamiliar word combinations and unknown words, then decide whether to expand the vocabulary or improve phrase features.
-4. Continue preserving earlier model files so experiments can be compared.
+1. Run the NOVA 0.8 program and its unit tests in Codespaces.
+2. Verify the greeting → follow-up → status sequence and `/history` / `/reset` commands.
+3. If tests pass, decide whether the next step should save conversation history between program runs.
 
 ## Working principles
 
