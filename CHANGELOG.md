@@ -1,4 +1,4 @@
-## [1.0.0] — 2026-12-26 (initial neural text-generation implementation; testing pending)
+## [1.0.0] — 2026-12-26 (verification completed)\n\n### User verification\n- Unit tests: 4/4 passed (`Ran 4 tests in 0.002s`, `OK`).\n- Training: 60 sentences, 214-character vocabulary, 25 epochs; loss decreased from 4.9045 to 0.8463.\n- Model saved to `data/model_1_0.json`.\n- Interactive generation tested with `こんにちは`, `ねこ`, and `今日は`; the outputs included both readable text and awkward joins.\n- This is a small character-level neural experiment, not general language understanding.\n\n## [1.0.0] — 2026-12-26 (unit tests, training, and interactive generation verified)
 
 ### Added
 - Added `neural_text_model.py`: a from-scratch character-level neural network with a two-character context, one tanh hidden layer, and softmax next-character prediction.
