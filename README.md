@@ -1,3 +1,15 @@
+### NOVA 1.0 — Runtime verification completed (2026-12-26)
+
+- User ran `python -m unittest test_neural_text_10.py`; all 4 tests passed (`Ran 4 tests in 0.002s`, `OK`).
+- User trained the model on 60 sentences with a 214-character vocabulary for 25 epochs.
+- Training loss decreased from 4.9045 at epoch 1 to 0.8463 at epoch 25.
+- The model was saved to `data/model_1_0.json`.
+- Interactive generation was confirmed with these user-provided samples:
+  - `こんにちは` → `こんにちは元気に出発しよう。`
+  - `ねこ` → `ねこが窓の外を眺めていことを心その調子で進めるといい天気だよ。`
+  - `今日は` → `今日はどんなことを勉強したよ。`
+- The neural generator is now runtime-tested. Outputs can still be awkward or incoherent; these three prompts are only a small qualitative sample and do not demonstrate general language understanding.
+
 ### NOVA 1.0 — User verification completed (2026-12-26)\n\n- `python -m unittest test_neural_text_10.py`: all 4 tests passed (`Ran 4 tests in 0.002s`, `OK`).\n- `python train_text_10.py`: training completed on 60 sentences and a 214-character vocabulary over 25 epochs. Loss decreased from 4.9045 to 0.8463; model saved as `data/model_1_0.json`.\n- `python main_generate_10.py`: user tested `こんにちは`, `ねこ`, and `今日は`. The model generated continuations; some were readable and some were awkward, as expected for a tiny character-level model.\n- These checks confirm basic operation and a few samples, not general Japanese comprehension.\n\n
 
 ### NOVA 1.0 — First neural text-generation experiment (implementation committed; testing pending)
