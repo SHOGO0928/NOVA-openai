@@ -13,6 +13,10 @@
 - Interactive runner: `c8348b4`
 - Unit tests: `aaeda66`
 
+### Follow-up correction
+- Corrected the mapping between input embedding IDs and output target IDs in the model and aligned the tests.
+- Follow-up commits: model `0edaea6`, tests `63ddd4e`.
+
 ### Verification
 - GitHub source commits succeeded.
 - User-side unit tests, model training, and interactive output checks are pending.
