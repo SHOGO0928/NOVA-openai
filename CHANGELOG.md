@@ -2,7 +2,7 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order. Dates are based on the development notes available at the time this file was created.
 
-## [0.3] — 2026-12-26 (implementation started; verification pending)
+## [0.3] — 2026-12-26 (Python training and CLI verified)
 
 ### Added
 - Added `text_features.py` with a fixed Japanese character vocabulary and a binary character-presence encoder.
@@ -17,10 +17,18 @@ All notable NOVA project changes are recorded here in reverse chronological orde
 - Reworked `index.html` to encode text and run the trained network in the browser.
 - Updated the main NOVA README to describe version 0.3.
 
-### Verification status
-- The small network configuration was tested in a local development simulation against the nine training phrases; all nine were classified into their intended categories in that simulation.
-- The GitHub implementation files have been committed.
-- **Still pending:** run the actual repository's `python train.py`, verify `python main.py`, commit the generated 0.3 `data/model.json`, and test the deployed web app.
+### Verified
+- User successfully ran `git pull --rebase origin main` in Codespaces; the update completed with a fast-forward.
+- User ran `python train.py` successfully and received the training example checks.
+- Reported training-check scores included: `こんにちは` 0.9976, `おはよう` 0.9946, `ありがとう` 0.9980, `ありがと` 0.9966, and `どうも` 0.9950.
+- The `こんばんは` training-check line showed 0.4900, but the separate CLI test returned `あいさつ` with score 0.9969. Keep this discrepancy as a follow-up investigation rather than treating it as a failed inference.
+- User ran `python main.py` and confirmed these results:
+  - `こんにちは` → あいさつ (0.9976)
+  - `こんばんは` → あいさつ (0.9969)
+  - `ありがとう` → 感謝 (0.9980)
+- **Still pending:** verify the browser version on GitHub Pages and confirm the trained model file is committed and deployed.
+
+### Notes
 - This version is a limited character-pattern classifier, not general language understanding.
 
 ## [0.2] — 2026-12-26
