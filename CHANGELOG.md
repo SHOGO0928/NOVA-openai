@@ -1,3 +1,27 @@
+## [1.0.0] — 2026-12-26 (initial neural text-generation implementation; testing pending)
+
+### Added
+- Added `neural_text_model.py`: a from-scratch character-level neural network with a two-character context, one tanh hidden layer, and softmax next-character prediction.
+- Implemented cross-entropy loss, backpropagation, training examples built from the Japanese sample corpus, and JSON model save/load.
+- Added `train_text_10.py` to train and save `data/model_1_0.json`.
+- Added `main_generate_10.py` for interactive next-character generation.
+- Added `test_neural_text_10.py` for probability, learning-step, save/load, and generation checks.
+
+### Main repository commits
+- Neural model: `f02fc98`
+- Training script: `979b5f4`
+- Interactive runner: `c8348b4`
+- Unit tests: `aaeda66`
+
+### Verification
+- GitHub source commits succeeded.
+- User-side unit tests, model training, and interactive output checks are pending.
+
+### Limitations
+- The model predicts one character at a time from only the previous two characters.
+- It is trained on a small built-in sample corpus, so outputs may be repetitive or incoherent.
+- This is a small educational neural-network experiment, not a Transformer or general language understanding.
+
 ## [0.9.2] — 2026-12-26 (six unit tests and four interactive samples verified)
 
 ### Verification
