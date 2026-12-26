@@ -1,3 +1,21 @@
+## [0.9.1] — 2026-12-26 (expanded Japanese sample corpus; testing pending)
+
+### Changed
+- Expanded the built-in Japanese corpus in `text_generator.py` from 15 to 50 short sentences.
+- Added examples across greetings, everyday life, school, programming, animals, food, seasons, and learning.
+- Kept the character-level Markov transition algorithm unchanged.
+
+### Main repository commit
+- `text_generator.py`: `0ebe3ed`
+
+### Verification
+- The code change was committed successfully.
+- Runtime generation and the 0.9.1 regression test run are pending.
+
+### Limitations
+- A larger corpus provides more character-transition examples, but does not make the model understand meaning.
+- Generated text may still be awkward, repetitive, or nonsensical.
+
 ## [0.9] — 2026-12-26 (character Markov generation experiment; 4 unit tests passed)
 
 ### Added
