@@ -1,3 +1,34 @@
+## [1.4.0] — 2026-12-26 (top-k sampling implementation committed; user tests pending)
+
+### Added
+- Added optional top-k sampling to `CharacterNeuralGenerator`. The sampler retains only the k highest-probability next-character choices and renormalizes the remaining distribution.
+- Added `main_generate_14.py`, which loads the existing NOVA 1.3 model at `data/model_1_3.json`, applies top-k=8, and retains the immediate-repeat and trigram-repeat penalties.
+- Added `test_neural_text_14.py` covering top-k filtering, normalization, invalid values, and generation.
+
+### Design decision
+- NOVA 1.4 reuses the already-trained NOVA 1.3 weights. No additional training run is required, keeping this iteration quick.
+- Top-k changes the sampling strategy only; it does not add grammar rules or semantic understanding.
+
+### Main repository commits
+- Model: `000fadacf3114e072bc033a616ca82d678a86b27`
+- Runner: `72ed98bd58e48a3094a8e2c9b6924a686965f30e`
+- Tests: `ab00f801d7be3406d32e4969a3d1b9e93ee5790c`
+
+### Verification
+- GitHub source files committed successfully.
+- User-side unit tests and interactive generation are pending.
+
+## [1.3.0] — 2026-12-26 (user training and sample generation verified)
+
+### User verification
+- User completed training and successfully launched `main_generate_13.py`; the model loaded successfully.
+- Supplied samples:
+  - `こんにちは` → `こんにちは！今日も何をしていて気持ちがいい。`
+  - `ねこ` → `ねこが窓の外を眺めていた。`
+  - `今日は` → `今日は何をしていたの`
+  - `プログラミン` → `プログラミングを少しずつ改善していこう。`
+- The four samples include readable continuations, but this is a small qualitative check and does not establish general language understanding.
+
 ## [1.2.0] — 2026-12-26 (immediate-repeat-aware generation; user tests pending)
 
 ### Added
