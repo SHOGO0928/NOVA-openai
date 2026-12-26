@@ -1,4 +1,10 @@
-## [0.9.2] — interactive sample check
+## [0.9.2] — 2026-12-26 (interactive samples and 6 unit tests passed)
+
+### Verification update
+- User ran `python -m unittest test_text_generator.py`.
+- Result: `Ran 6 tests in 0.013s` / `OK` (6/6 passed).
+- Combined with the four interactive sample prompts recorded below, the 0.9.2 implementation has passed its current basic test suite and sample run.
+
 
 ### User-provided samples
 - `ねこ` → `ねこが窓の外を眺めていたの？`
