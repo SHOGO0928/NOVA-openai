@@ -149,7 +149,7 @@ python -m unittest test_chat_08.py
 - **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
 - **0.5:** Short-text multi-label inference verified, including `ねこでんしゃ` → 動物+乗り物 and `りんごねこでんしゃ` → 食べ物+動物+乗り物 (all three scores above 0.996).\n- **0.6:** Phrase-pattern model trained; all six prepared user tests passed (6/6).
 - **0.7:** Response-selection prototype tested by the user; all three prepared CLI tests passed (3/3).
-- **0.8:** Context-aware conversation prototype and basic unit tests added; execution and user tests pending.
+- **0.8:** Context-aware conversation prototype; greeting → status question → status reply flow confirmed by user. `/history`, `/reset`, and unit tests remain to be checked.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -169,7 +169,7 @@ python -m unittest test_chat_08.py
 - Maintain both this overview and the [changelog](./CHANGELOG.md) as the project evolves.
 
 
-### NOVA 0.9 — Character Markov text-generation experiment (implementation added; testing pending)
+### NOVA 0.9 — Character Markov text-generation experiment (4 unit tests passed)
 
 - Added `text_generator.py` to the main NOVA repository. It builds a character-level Markov transition table from a small built-in Japanese sample corpus.
 - Added `main_generate_09.py` for interactive generation from an optional starting phrase.
@@ -178,4 +178,4 @@ python -m unittest test_chat_08.py
   - `text_generator.py`: `7ccf785`
   - `main_generate_09.py`: `a09eee6`
   - `test_text_generator.py`: `39c4c07`
-- This is a small statistical baseline, not a neural language model or semantic understanding system. Outputs may be awkward or nonsensical. Runtime and unit-test verification are pending.
+- This is a small statistical baseline, not a neural language model or semantic understanding system. Outputs may be awkward or nonsensical. The user ran `python -m unittest test_text_generator.py`; all 4 unit tests passed. Interactive generation has launched, but a useful Japanese generation sample is not yet confirmed.
