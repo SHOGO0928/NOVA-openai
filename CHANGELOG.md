@@ -1,3 +1,29 @@
+## [0.9.2] — 2026-12-26 (variable-order Markov generation; runtime tests pending)
+
+### Changed
+- Reworked `text_generator.py` to learn transitions for context lengths 1 through 3.
+- Added longest-context-first lookup with shorter-context backoff when no continuation exists for a longer context.
+- Expanded the corpus with additional Japanese examples, including programming-related sentences.
+- Updated the interactive runner version label to 0.9.2.
+
+### Tests added
+- Check that generation can back off from an unknown three-character context to a known shorter context.
+- Check that the `プログラミング` starting phrase can continue.
+- Existing seed, output-length, random-start, and zero-limit tests remain.
+
+### Main repository commits
+- Generator: `31bf683`
+- Interactive runner: `71fd28a`
+- Test suite: `be29def` (followed by a test-fixture correction)
+
+### Verification
+- Source and documentation updates have been committed.
+- User-side unit test and interactive generation checks are still pending.
+
+### Limitations
+- Context backoff can help avoid stopping when a long context is unknown, but it cannot understand a prompt's meaning.
+- Character-level Markov output may still be repetitive or grammatically awkward.
+
 ## [0.9.1] — 2026-12-26 (expanded Japanese sample corpus; testing pending)
 
 ### Changed
