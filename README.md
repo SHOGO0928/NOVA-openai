@@ -1,3 +1,13 @@
+## NOVA 1.5 — Expanded-context generation (implementation committed; user tests pending)
+
+- Added `neural_text_corpus_15.py`: the existing 150-sentence corpus plus 40 new Japanese examples, for 190 sentences.
+- Added `train_text_15.py` with context size 6, hidden size 48, 30 epochs, and output `data/model_1_5.json`.
+- Added `main_generate_15.py` with top-k=8, immediate-repeat penalty 0.5, and trigram-repeat penalty 0.7.
+- Added `test_neural_text_15.py` covering corpus size, six-character context, normalized probabilities, training, save/load, and generation.
+- Main repository commits: corpus `ed2950a`, trainer `b8400e6`, runner `149afa4`, tests `d1dd4c5`.
+- Verification commands: `git pull --rebase origin main`, `python -m unittest test_neural_text_15.py`, `python train_text_15.py`, and `python main_generate_15.py`.
+- User-side tests and training are pending. More context and a larger hidden layer are experimental changes, not guarantees of coherent text or semantic understanding.
+
 ### NOVA 1.2 — Immediate-repeat-aware generation (implementation committed; user tests pending)
 
 - Added an optional immediate-repeat penalty to `CharacterNeuralGenerator.generate()`. When enabled, it lowers the probability of emitting the exact same character as the previous character and renormalizes probabilities.
