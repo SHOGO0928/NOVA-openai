@@ -1,3 +1,39 @@
+## [1.2.0] — 2026-12-26 (immediate-repeat-aware generation; user tests pending)
+
+### Added
+- Added optional `repeat_penalty` support to `CharacterNeuralGenerator.generate()`. It lowers the probability of immediately repeating the previous character and renormalizes the distribution.
+- Kept the default at 1.0 so existing NOVA 1.0 and 1.1 runners behave as before.
+- Added `train_text_12.py` with the 100-sentence corpus, four-character context, 32 hidden units, 25 epochs, and separate output `data/model_1_2.json`.
+- Added `main_generate_12.py` using repeat penalty 0.5.
+- Added `test_neural_text_12.py` for repeat-penalty behavior, input validation, training, save/load, and generation.
+
+### Main repository commits
+- Neural model: `283db71`
+- Training script: `eb1d9c1`
+- Interactive runner: `29ebcb7`
+- Unit tests: `8c304fd`
+
+### Verification
+- Implementation files committed successfully.
+- User-side unit tests, training, and interactive generation are pending.
+
+### Notes
+- NOVA 1.0 and 1.1 model files remain separate and unchanged.
+- The penalty only discourages immediate identical-character repeats; it does not guarantee grammatical or meaningful output.
+
+## [1.1.0] — 2026-12-26 (expanded-context neural generator; user verification completed)
+
+### Verification
+- User ran `python -m unittest test_neural_text_11.py`: 3 tests passed (`Ran 3 tests in 0.005s`, `OK`).
+- Training completed on 100 sentences with a 290-character vocabulary, context size 4, 24 hidden units, and 20 epochs.
+- Loss decreased from 4.9651 at epoch 1 to 0.6675 at epoch 20; model saved as `data/model_1_1.json`.
+- Interactive sample outputs:
+  - `こんに` → `こんにちは！今日も一日おつかれさい。`
+  - `ねこ` → `ねこはとてもかわいいね。`
+  - `今日は` → `今日は昨日より少し先まで進められた。`
+  - `プログラミング` → `プログラミングは試しながら善えると安そかね。`
+- Some outputs are readable; the programming sample contains errors. This is a small qualitative sample, not evidence of general language understanding.
+
 ## [1.1.0] — 2026-12-26 (expanded-context neural generator; runtime verification pending)
 
 ### Added
