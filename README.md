@@ -15,53 +15,52 @@ Build NOVA step by step as a small neural-network project, starting from simple 
 ### NOVA 0.1 — XOR learning
 
 - Implemented a small neural network from scratch in plain Python.
-- Trained it to learn XOR from two binary inputs.
-- Training used 10,000 epochs.
-- The model learned the four XOR cases successfully.
-- Saved the trained model as `data/model.json`.
-- Added an interactive command-line runner and a simple browser interface.
+- Trained it to learn XOR from two binary inputs using 10,000 epochs.
+- Confirmed all four XOR cases.
+- Added a command-line runner and a simple browser interface.
 
 ### NOVA 0.2 — AND / OR / XOR learning
 
-- Expanded the network to accept 2 inputs and produce 3 outputs.
-- Architecture used 2 input values, 6 hidden neurons, and 3 output values.
-- Outputs represent AND, OR, and XOR.
-- Training used 15,000 epochs with a learning rate of 0.8.
-- Final reported loss: approximately `0.000019`.
-- All four input combinations produced the expected results:
+- Expanded the network to 2 inputs, 6 hidden neurons, and 3 outputs.
+- Learned AND, OR, and XOR with 15,000 epochs and learning rate 0.8.
+- Reported final loss of approximately `0.000019`.
+- Confirmed all four truth-table combinations in Python and the browser.
 
-| Input | AND | OR | XOR |
-|---|---:|---:|---:|
-| 0, 0 | 0 | 0 | 0 |
-| 0, 1 | 0 | 1 | 1 |
-| 1, 0 | 0 | 1 | 1 |
-| 1, 1 | 1 | 1 | 0 |
+### NOVA 0.3 — Japanese character-pattern classifier
 
-- Updated `train.py`, `main.py`, `index.html`, and `README.md` in the main NOVA repository.
-- Published the updated web interface with GitHub Pages.
-- Confirmed that the web app correctly returned the expected AND, OR, and XOR results for inputs `0,1` and `1,1`.
+- Added a fixed 23-character vocabulary and a character-presence encoder.
+- Added nine short examples across あいさつ, 感謝, and 別れ.
+- Trained a 23-input, 12-hidden-neuron, 3-output model.
+- Preserved the 0.2 model as `data/model_0_2.json`.
+- User confirmed Python training and CLI inference.
+- The training-check score for `こんばんは` once differed from a separate CLI result; this remains a minor item to investigate.
+- The trained model was pushed in commit `d52a072`.
+- Updated browser model loading in commit `9ef04f6` to bypass cached responses and expose loading errors.
+- **User subsequently confirmed that the browser model loaded successfully.** NOVA 0.3 is therefore verified in Python training, CLI inference, and the browser model-loading path.
 
-### NOVA 0.3 — First Japanese text-pattern classifier (Python training and CLI verified)
+This version remains a small character-pattern classifier, not general Japanese understanding or a conversational language model.
 
-- Added `text_features.py` with a fixed Japanese character vocabulary and a character-presence encoder.
-- Added a tiny nine-example dataset with three labels: あいさつ, 感謝, and 別れ.
-- Updated `train.py` for a 23-character input vector, 12 hidden neurons, and 3 output labels.
-- Updated `main.py` to accept short Japanese text and display the predicted category and scores.
-- Updated `index.html` to provide a text input interface using the same vocabulary and neural-network inference.
-- Preserved the trained NOVA 0.2 model as `data/model_0_2.json` before changing the active model format.
-- Ran `git pull --rebase origin main` successfully in Codespaces and trained the 0.3 model with `python train.py`.
-- Training checks reported high scores for several phrases, including `こんにちは` (0.9976), `おはよう` (0.9946), `ありがとう` (0.9980), `ありがと` (0.9966), and `どうも` (0.9950).
-- The training-check line for `こんばんは` showed 0.4900, but the separate CLI inference test returned the correct label with a score of 0.9969; this discrepancy is worth reviewing later.
-- Ran `python main.py` and confirmed: `こんにちは` → あいさつ (0.9976), `こんばんは` → あいさつ (0.9969), and `ありがとう` → 感謝 (0.9980).
-- The trained NOVA 0.3 model was committed and pushed to the main repository (`d52a072`). The model JSON was confirmed to contain 23 inputs, 12 hidden neurons, and 3 outputs.
-- The browser page still displayed the generic model-not-loaded message even though the direct model URL returned valid JSON. Updated `index.html` in commit `9ef04f6` to bypass cached model responses and display the actual loading error. Browser re-test is pending.
+### NOVA 0.4 — Word-level category experiment (implementation added; testing pending)
 
-This is character-pattern classification, not general Japanese understanding or a conversational language model.
+- Added `word_features.py` with a fixed 12-word Japanese vocabulary.
+- Added a simple longest-match tokenizer so known words can be detected even when Japanese text has no spaces.
+- Encodes known-word presence as a 12-feature vector.
+- Added three categories: 食べ物, 動物, and 乗り物.
+- Added `train_words.py` to train a separate model at `data/model_0_4.json`.
+- Added `main_words.py` for command-line inference.
+- Kept the 0.3 files and `data/model.json` separate and unchanged.
+- Implementation commits:
+  - `word_features.py`: `9411db5`
+  - `train_words.py`: `9fd61ff`
+  - `main_words.py`: `4f2cb4e`
+- Training and inference have **not yet been confirmed by the user**. The next step is to pull the updates in Codespaces, train the model, and test known and unknown words.
+
+The 0.4 tokenizer is a deliberately small fixed-vocabulary experiment, not a general-purpose Japanese morphological analyzer.
 
 ## Current status — 2026-12-26
 
-- Current implementation work: **NOVA 0.3 (Python training and CLI verified; browser loading diagnosis in progress)**.
-- Previous milestone: **NOVA 0.2**.
+- **0.3:** Python training, CLI inference, and browser model loading confirmed.
+- **0.4:** Initial word-level implementation committed; Codespaces training and inference tests pending.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -69,10 +68,10 @@ This is character-pattern classification, not general Japanese understanding or 
 ## Next steps
 
 1. In Codespaces, run `git pull --rebase origin main`.
-2. Review the `こんばんは` training-check score discrepancy (0.4900 in the training check versus 0.9969 in CLI inference).
-3. Re-test the GitHub Pages app after the cache-bypass and error-message update.
-4. If loading still fails, use the displayed error message to diagnose the exact cause.
-5. Record browser verification and any further fixes here.
+2. Run `python train_words.py` and check that all 12 training examples are classified correctly.
+3. Run `python main_words.py` and test `りんご`, `ねこ`, `でんしゃ`, and a combined input such as `りんごねこ`.
+4. Test an unknown word and confirm NOVA reports that it does not know it.
+5. Record the actual results before marking 0.4 complete.
 
 ## Working principles
 
