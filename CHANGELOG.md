@@ -2,6 +2,30 @@
 
 All notable NOVA project changes are recorded here in reverse chronological order.
 
+## [0.5] — 2026-12-26 (short-text implementation committed; tests pending)
+
+### Added
+- Added `sentence_features.py` to encode known-word counts, capped at 3 per vocabulary item.
+- Added `train_sentences.py` with all combinations-with-replacement of 1, 2, and 3 known words (454 training examples).
+- Uses multi-hot targets to allow multiple active categories in one short text.
+- Added `main_sentences.py` as a separate short-text inference runner.
+- Saves the model as `data/model_0_5.json`; previous model files remain separate.
+
+### Commits
+- `sentence_features.py`: `48067f0`
+- `train_sentences.py`: `2562946`
+- `main_sentences.py`: `9618844`
+- Main README update: `0e347bd`
+
+### Verification
+- Source files and README have been committed to the main repository.
+- User training and inference tests have not yet been run.
+- Next checks: train, then test `りんごとねこ`, `ねことでんしゃ`, and `りんご、ねこ、でんしゃ`.
+
+### Limitations
+- The tokenizer recognizes only the fixed 12-word vocabulary.
+- The feature representation ignores word order, particles, and punctuation. This is a bag-of-words-style category experiment, not grammar or full sentence understanding.
+
 ## [0.4.1] — 2026-12-26 (multi-label implementation and tests verified)
 
 ### Added / Changed
