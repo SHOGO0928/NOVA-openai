@@ -288,3 +288,22 @@ The user ran the interactive generator and checked four starting phrases:
 - `今日は` → `今日は少し疲れたかな？`
 
 All four produced continuations that were readable in these samples. In particular, the programming prompt now continued instead of returning only the input. This is limited sample evidence, not proof of general language understanding. The user subsequently ran `python -m unittest test_text_generator.py`; all 6 tests passed (`Ran 6 tests ... OK`).
+
+
+## NOVA 1.3 — User verification completed (2026-12-26)
+
+- User completed training and successfully launched `main_generate_13.py`; the 1.3 model loaded.
+- User supplied four interactive samples:
+  - `こんにちは` → `こんにちは！今日も何をしていて気持ちがいい。`
+  - `ねこ` → `ねこが窓の外を眺めていた。`
+  - `今日は` → `今日は何をしていたの`
+  - `プログラミン` → `プログラミングを少しずつ改善していこう。`
+- These are promising readable examples from a small sample, not evidence of general language understanding.
+
+## NOVA 1.4 — Top-k sampling (implementation committed; user tests pending)
+
+- Added optional top-k sampling to the shared character generator. Only the k most likely next-character choices remain eligible for sampling.
+- Added `main_generate_14.py`, reusing the already-trained `data/model_1_3.json` model with top-k=8 and the existing repetition penalties.
+- Added `test_neural_text_14.py` for top-k filtering, normalization, validation, and generation.
+- No retraining is required for 1.4. User-side tests and interactive samples are pending.
+- This is a decoding change, not a new language-understanding capability.
