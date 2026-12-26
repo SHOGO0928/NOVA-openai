@@ -198,3 +198,14 @@ python -m unittest test_chat_08.py
 - Updated the interactive runner's version label and added unit tests for context backoff and the programming prompt.
 - Main repository commits: generator `31bf683`, runner `71fd28a`, tests `be29def`, and a follow-up test-fixture correction.
 - Runtime verification is pending. This is still character-level statistical generation, not semantic understanding; more natural output is not guaranteed.
+
+
+#### NOVA 0.9.2 — Interactive sample check
+
+The user ran the interactive generator and checked four starting phrases:
+- `ねこ` → `ねこが窓の外を眺めていたの？`
+- `学校` → `学校で勉強したよ。また明日話そうね！`
+- `プログラミング` → `プログラミングは試しながら覚えるといいね。`
+- `今日は` → `今日は少し疲れたかな？`
+
+All four produced continuations that were readable in these samples. In particular, the programming prompt now continued instead of returning only the input. This is limited sample evidence, not proof of general language understanding. Unit-test execution has not yet been reported.
