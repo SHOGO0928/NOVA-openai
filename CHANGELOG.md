@@ -1,3 +1,17 @@
+## [0.9.2] — interactive sample check
+
+### User-provided samples
+- `ねこ` → `ねこが窓の外を眺めていたの？`
+- `学校` → `学校で勉強したよ。また明日話そうね！`
+- `プログラミング` → `プログラミングは試しながら覚えるといいね。`
+- `今日は` → `今日は少し疲れたかな？`
+
+### Verification
+- Four interactive prompts produced readable continuations in the supplied sample run.
+- The `プログラミング` prompt now continues rather than returning only the seed.
+- This is a small qualitative sample, not a general language-quality evaluation.
+- Formal unit-test execution has not yet been reported.
+
 ## [0.9.2] — 2026-12-26 (variable-order Markov generation; runtime tests pending)
 
 ### Changed
