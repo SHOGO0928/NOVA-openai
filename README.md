@@ -53,7 +53,7 @@ This version remains a small character-pattern classifier, not general Japanese 
 - A combined input `りんごねこ` produced high scores for both 食べ物 (0.8290) and 動物 (0.7854), but the old CLI still selected only one top category. This exposed the need for multi-label output.
 - The tokenizer's detected-word display for `ねこ` appeared as `12 Z` in the user's pasted terminal output; the source uses Japanese token strings, so this display should be checked if it persists.
 
-### NOVA 0.4.1 — Multi-label word-category improvement (code committed; tests pending)
+### NOVA 0.4.1 — Multi-label word-category improvement (verified)
 
 - Updated `train_words.py` to train on all 12 single-word examples and all 66 two-word combinations.
 - Uses multi-hot targets, allowing multiple categories to be active for a combined input.
@@ -63,7 +63,15 @@ This version remains a small character-pattern classifier, not general Japanese 
   - training update: `b350ce5`
   - multi-label runner update: `22ae602`
   - model path syntax fix: `718912b`
-- New training and inference have not yet been tested by the user. Next, run `git pull --rebase origin main`, then `python train_words.py`, followed by `python main_words.py`.
+- User successfully trained and tested the new model in Codespaces.
+- Verified single-word results:
+  - `りんご` → 食べ物 (1.0000)
+  - `ねこ` → 動物 (1.0000)
+  - `でんしゃ` → 乗り物 (1.0000)
+- Verified multi-word result:
+  - `りんごねこ` tokenized into `りんご` and `ねこ`.
+  - Output categories: 食べ物+動物.
+  - Scores: 食べ物 0.9978, 動物 0.9981, 乗り物 0.0000.
 
 The tokenizer still recognizes only its fixed vocabulary. This experiment does not yet provide general Japanese language understanding.
 
@@ -71,7 +79,7 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 
 - **0.3:** Python training, CLI inference, and browser model loading confirmed.
 - **0.4:** Training and single-word classification confirmed by user; mixed-category limitation identified.
-- **0.4.1:** Multi-label training and display code committed; new model training and combined-input verification pending.
+- **0.4.1:** Multi-label training and display verified by the user, including successful `りんごねこ` → 食べ物+動物 classification.
 - Main implementation repository: https://github.com/SHOGO0928/NOVA
 - Web app: https://shogo0928.github.io/NOVA/
 - Development history and changelog are maintained in this repository.
@@ -81,9 +89,8 @@ The tokenizer still recognizes only its fixed vocabulary. This experiment does n
 1. In Codespaces, run `git pull --rebase origin main`.
 2. Run `python train_words.py` and wait for the training checks.
 3. Run `python main_words.py`.
-4. Test `りんご`, `ねこ`, `でんしゃ`, and `りんごねこ`.
-5. Confirm that `りんごねこ` displays both 食べ物 and 動物.
-6. If the detected-word display for `ねこ` still looks wrong, inspect the terminal output and encoding.
+4. Keep expanding the vocabulary and test combinations beyond the current two-word training set.
+5. Consider a next milestone for short sentence classification, while keeping the limits of the fixed vocabulary clear.
 
 ## Working principles
 
