@@ -1,5 +1,16 @@
 
 
+### NOVA 1.0 — First neural text-generation experiment (implementation committed; testing pending)
+
+- Added `neural_text_model.py`, a from-scratch one-hidden-layer character model. It receives the previous two characters and predicts a probability distribution over the next character using softmax.
+- Training uses cross-entropy loss and backpropagation. The model is independent of the Markov generator introduced in 0.9.
+- Added `train_text_10.py` to train on the existing small Japanese example corpus and save `data/model_1_0.json`.
+- Added `main_generate_10.py` for interactive generation and `test_neural_text_10.py` for basic model checks.
+- Main repository commits: model `f02fc98`, training script `979b5f4`, interactive runner `c8348b4`, tests `aaeda66`.
+- User-side unit tests, model training, and generated sample checks are pending. Do not mark 1.0 complete until those are run.
+- This is a small educational neural language-model experiment, not a Transformer or a general-purpose conversational AI. Its tiny corpus and context window limit output quality.
+
+
 #### NOVA 0.9.2 — Verification completed
 
 - User ran `python -m unittest test_text_generator.py`; all 6 unit tests passed (`Ran 6 tests ... OK`).
