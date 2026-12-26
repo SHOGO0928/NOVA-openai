@@ -7,7 +7,7 @@ All notable NOVA project changes are recorded here in reverse chronological orde
 ### Added
 - Added `text_features.py` with a fixed Japanese character vocabulary and a binary character-presence encoder.
 - Added nine short training phrases across three categories: あいさつ, 感謝, and 別れ.
-- Added a text-classification training configuration with 38 input features, 12 hidden neurons, and 3 output classes.
+- Added a text-classification training configuration with 23 input features, 12 hidden neurons, and 3 output classes.
 - Added a Japanese text input experience to the browser UI.
 - Preserved the NOVA 0.2 trained model in `data/model_0_2.json`.
 
@@ -26,7 +26,9 @@ All notable NOVA project changes are recorded here in reverse chronological orde
   - `こんにちは` → あいさつ (0.9976)
   - `こんばんは` → あいさつ (0.9969)
   - `ありがとう` → 感謝 (0.9980)
-- **Still pending:** verify the browser version on GitHub Pages and confirm the trained model file is committed and deployed.
+- Confirmed the trained model was committed and pushed to the main repository (`d52a072`); its JSON dimensions are 23 inputs, 12 hidden neurons, and 3 outputs.
+- The direct GitHub Pages model URL returned valid JSON, but the app still showed its generic loading-failure message.
+- Updated `index.html` in commit `9ef04f6` to request the model without using the browser cache and to display the actual fetch/parse/dimension error. Browser re-test is pending.
 
 ### Notes
 - This version is a limited character-pattern classifier, not general language understanding.
