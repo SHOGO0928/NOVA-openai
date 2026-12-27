@@ -1,3 +1,16 @@
+## [1.6.0] — 2026-12-27 (dialogue prototype implementation committed; user tests pending)
+
+### Added
+- Added `dialogue_corpus_16.py` with 40 short Japanese user/NOVA exchanges.
+- Added `train_chat_16.py` with context size 6, hidden size 24, 12 epochs, and separate output `data/model_1_6.json`.
+- Added `main_chat_16.py` for a turn-based interactive chat loop.
+- Added `test_chat_16.py` covering dialogue data, prompt construction, reply extraction, and a small train/generate smoke test.
+
+### Verification status
+- GitHub commits for the four implementation files succeeded.
+- Automated tests and model training still need to be run in the user's Codespace.
+- This version generates a continuation after a dialogue prompt. It does not yet provide robust intent understanding or conversation-history reasoning.
+
 ## [1.5.1 experiment] — 2026-12-27 (temperature sampling observation)
 
 ### Verification
