@@ -1,3 +1,17 @@
+## [1.5.1 experiment] — 2026-12-27 (temperature sampling observation)
+
+### Verification
+- User confirmed the NOVA 1.5 unit tests, training, and interactive generation completed successfully.
+- With temperature 1.2 and repeated `こんにちは` prompts, two different readable outputs were observed and one output was malformed:
+  - `こんにちは！今日はいい天気だね。`
+  - `こんにちは。新しいことを勉強したよ。`
+  - `こんにちは！今日はいいこ気ごくつもう一度動かして確認する。` (user-provided transcription; may contain capture/transcription artifacts)
+- This is a three-sample qualitative observation, not a controlled benchmark. Higher temperature can increase variation while also increasing incoherence.
+
+### Notes
+- Temperature is a sampling control only; it does not give NOVA new language knowledge or semantic understanding.
+- The next comparison is to test a lower temperature (1.0) against the 1.2 samples.
+
 ## [1.5.0] — 2026-12-26 (expanded-context implementation committed; user tests pending)
 
 ### Added
