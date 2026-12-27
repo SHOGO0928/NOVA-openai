@@ -1,3 +1,19 @@
+## NOVA 1.5 — User runtime verification and sampling experiment (2026-12-27)
+
+- User confirmed that `python -m unittest test_neural_text_15.py` completed successfully, then trained the 1.5 model and launched interactive generation.
+- The model uses the 190-sentence corpus, context size 6, hidden size 48, and saves to `data/model_1_5.json`.
+- At temperature 0.75, the user supplied four readable samples:
+  - `こんにちは` → `こんにちは！今日はいい天気だね。`
+  - `ねこ` → `ねこは窓辺から外の景色を見ている。`
+  - `今日は` → `今日は昨日より少し先まで進められた。`
+  - `プログラミング` → `プログラミングを少しずつ学んでいこう。`
+- The user then experimented with temperature 1.0 and 1.2 using the same greeting seed. At 1.2, three samples included two distinct readable greetings and one garbled continuation:
+  - `こんにちは！今日はいい天気だね。`
+  - `こんにちは。新しいことを勉強したよ。`
+  - `こんにちは！今日はいいこ気ごくつもう一度動かして確認する。`
+- This small sample suggests that temperature 1.2 increases variation but can reduce text stability. It does not establish a general quality improvement; temperature changes sampling, not the model's learned knowledge.
+- The earlier 1.4 vs 1.5 comparison was informal and not controlled. Avoid treating it as a definitive benchmark.
+
 ## NOVA 1.5 — User verification and temperature experiment (2026-12-27)
 
 - User confirmed that the NOVA 1.5 test suite, training, and interactive generator ran successfully.
@@ -5,7 +21,7 @@
 - Sampling experiment: at temperature 1.2, repeated `こんにちは` prompts produced two different readable replies and one malformed sentence. This suggests some output variation, with a quality trade-off in this tiny sample.
 - Temperature affects sampling probabilities; it does not add semantic understanding or guarantee natural Japanese.
 
-## NOVA 1.5 — Expanded-context generation (implementation committed; user tests pending)
+## NOVA 1.5 — Expanded-context generation (user runtime verification completed, 2026-12-27)
 
 - Added `neural_text_corpus_15.py`: the existing 150-sentence corpus plus 40 new Japanese examples, for 190 sentences.
 - Added `train_text_15.py` with context size 6, hidden size 48, 30 epochs, and output `data/model_1_5.json`.
