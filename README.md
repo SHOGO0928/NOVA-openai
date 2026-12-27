@@ -1,3 +1,11 @@
+## NOVA 1.6 — Dialogue-style chat prototype committed (2026-12-27; user tests pending)
+
+- Added a separate 40-example Japanese dialogue corpus in `dialogue_corpus_16.py`.
+- Added `train_chat_16.py` using context size 6, hidden size 24, and 12 epochs; output is `data/model_1_6.json`.
+- Added `main_chat_16.py` for a turn-based terminal chat loop and `test_chat_16.py` for basic automated checks.
+- User-side test execution and training have not yet been confirmed.
+- This is a first chat-shaped interface over a small character-level model, not general conversational understanding. Earlier turns are not yet incorporated into the model's conditioning.
+
 ## NOVA 1.5 — User runtime verification and sampling experiment (2026-12-27)
 
 - User confirmed that `python -m unittest test_neural_text_15.py` completed successfully, then trained the 1.5 model and launched interactive generation.
