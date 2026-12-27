@@ -1,3 +1,10 @@
+## NOVA 1.5 — User verification and temperature experiment (2026-12-27)
+
+- User confirmed that the NOVA 1.5 test suite, training, and interactive generator ran successfully.
+- Sample outputs were readable for `こんにちは`, `ねこ`, `今日は`, and `プログラミング` (see the implementation repository README for the exact examples).
+- Sampling experiment: at temperature 1.2, repeated `こんにちは` prompts produced two different readable replies and one malformed sentence. This suggests some output variation, with a quality trade-off in this tiny sample.
+- Temperature affects sampling probabilities; it does not add semantic understanding or guarantee natural Japanese.
+
 ## NOVA 1.5 — Expanded-context generation (implementation committed; user tests pending)
 
 - Added `neural_text_corpus_15.py`: the existing 150-sentence corpus plus 40 new Japanese examples, for 190 sentences.
