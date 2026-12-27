@@ -12,7 +12,7 @@
 - Temperature is a sampling control only; it does not give NOVA new language knowledge or semantic understanding.
 - The next comparison is to test a lower temperature (1.0) against the 1.2 samples.
 
-## [1.5.0] — 2026-12-26 (expanded-context implementation committed; user tests pending)
+## [1.5.0] — 2026-12-27 (user runtime verification completed)
 
 ### Added
 - Added a 190-sentence corpus in `neural_text_corpus_15.py`, extending the 150-sentence NOVA 1.3 corpus with 40 additional Japanese examples.
@@ -28,7 +28,13 @@
 
 ### Verification
 - GitHub source commits succeeded.
-- User-side unit tests, model training, and interactive generation are pending.
+- User ran the NOVA 1.5 unit-test command successfully, completed training, and launched interactive generation.
+- At temperature 0.75, user-provided outputs were readable:
+  - `こんにちは` → `こんにちは！今日はいい天気だね。`
+  - `ねこ` → `ねこは窓辺から外の景色を見ている。`
+  - `今日は` → `今日は昨日より少し先まで進められた。`
+  - `プログラミング` → `プログラミングを少しずつ学んでいこう。`
+- The separate temperature 1.2 sampling observation is recorded above under [1.5.1 experiment].
 
 ### Notes
 - NOVA 1.5 saves to `data/model_1_5.json`; earlier model files are not overwritten.
