@@ -1,3 +1,26 @@
+## [1.8.0] — 2026-12-30 (web-search preview committed; runtime tests pending)
+
+### Added
+- Added `web_search.py` using Python standard-library HTTP and HTML parsing to retrieve DuckDuckGo search-result titles, snippets, and source URLs.
+- Added URL validation, redirect unwrapping, duplicate filtering, result limits, and readable network/HTTP errors.
+- Added `main_chat_18.py` with the explicit command `検索して：キーワード`; ordinary chat can still use the NOVA 1.7 model.
+- Added `test_web_search_18.py` for offline parser and URL-handling checks.
+
+### Verification status
+- GitHub commits succeeded. The user has not yet run the offline tests or live search in Codespaces.
+- Commands: `python -m unittest test_web_search_18.py`, then `python main_chat_18.py`.
+
+### Limitations
+- Search results are displayed with their source URLs; the current small character-level model does not reliably understand, synthesize, or fact-check retrieved web content.
+- Live search depends on network access and the search provider's HTML format remaining compatible.
+
+### Main repository commits
+- Adapter: `6010ac37ae1029e54585560a9b167505c17dd2ac`
+- Runner: `237c44019f054f151162d2d94140f669c4d8e38a`
+- Tests: `e2e331a1297f6800b1b77fa47bccd7263d0438c2`
+- Parser hardening: `bf27ef03eefd825eb358255911319b3c6b2cd649`
+- README: `9f25a3297c6d388479262f67978d775ca61ce151`
+
 ## [1.7.0] — 2026-12-30 (multi-task generation experiment committed; user tests pending)
 
 ### Added
