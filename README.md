@@ -1,3 +1,14 @@
+## NOVA 1.8 — Web Search Preview (implementation committed; live network test pending)
+
+- Recorded the NOVA 1.8 web-search preview from `SHOGO0928/NOVA`.
+- Added `web_search.py` using Python's standard library to query DuckDuckGo's HTML search page and extract titles, snippets, and source URLs.
+- Added `main_chat_18.py`: `検索して：キーワード` displays up to five results; ordinary chat reuses the NOVA 1.7 character generator when its trained model file is available.
+- Added `test_web_search_18.py` for offline result parsing, redirect URL handling, duplicate/invalid URL filtering, and result limits.
+- Verification commands: `python -m unittest test_web_search_18.py`, then `python main_chat_18.py`.
+- Offline parser tests are included but have not yet been run in the user's Codespace. Live web access also remains to be tested there.
+- Important limitation: this is search-result retrieval and display, not reliable semantic synthesis or fact-checking by NOVA's small character model. Treat snippets and pages as untrusted external information and inspect sources.
+- Main repository commits: adapter `6010ac37ae1029e54585560a9b167505c17dd2ac`, runner `237c44019f054f151162d2d94140f669c4d8e38a`, tests `e2e331a1297f6800b1b77fa47bccd7263d0438c2`, parser fix `bf27ef03eefd825eb358255911319b3c6b2cd649`, README `9f25a3297c6d388479262f67978d775ca61ce151`.
+
 ## NOVA 1.7 — Multi-task generation experiment committed (2026-12-30; user tests pending)
 
 - Recorded the NOVA 1.7 implementation from the main `SHOGO0928/NOVA` repository.
