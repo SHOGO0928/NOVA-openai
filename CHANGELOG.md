@@ -1,3 +1,26 @@
+## [1.7.0] — 2026-12-30 (multi-task generation experiment committed; user tests pending)
+
+### Added
+- Added `dialogue_corpus_17.py` with 40 Japanese examples across conversation, writing, summarization, idea generation, and simple question-answer patterns.
+- Added `train_chat_17.py` using context size 24, hidden size 48, and 25 epochs; model output is kept separate at `data/model_1_7.json`.
+- Added `main_chat_17.py` as the interactive multi-task generation runner.
+- Added `test_chat_17.py` for corpus/task coverage, prompt construction, reply extraction, and a small training/generation smoke test.
+
+### Main repository commits
+- Corpus: `c196a14a5d6e39c6a536631a74548cd1ad6b1fb8`
+- Trainer: `da29a8de6ccc78840d039728018423486c347c0a`
+- Runner: `fead92acfa94ba5232b190b126fa0c855cd0f6aa`
+- Tests: `6709749744b58dbce184ba43ce3bad466027b71b`
+- README: `c60f7266a4e625f6db3d33f270f49314fbdfd48c`
+
+### Verification status
+- All five files were fetched from the main repository after their commits, confirming that the GitHub writes succeeded.
+- The user has not yet run `python -m unittest test_chat_17.py`, `python train_chat_17.py`, or `python main_chat_17.py`; runtime verification is pending.
+
+### Notes
+- The 24-character context gives the generator more prompt context near the generation boundary than NOVA 1.6's six-character context.
+- This is still a small character-level neural generator trained on 40 examples. It does not provide reliable semantic understanding or general-purpose AI capability; the broader task labels are an experiment, not a guarantee of correct task execution.
+
 ## [1.6.0] — 2026-12-27 (dialogue prototype implementation committed; user tests pending)
 
 ### Added
