@@ -1,3 +1,13 @@
+## NOVA 1.7 — Multi-task generation experiment committed (2026-12-30; user tests pending)
+
+- Recorded the NOVA 1.7 implementation from the main `SHOGO0928/NOVA` repository.
+- Added `dialogue_corpus_17.py` with 40 Japanese examples spanning conversation, short writing, summarization, idea generation, and simple questions.
+- Added `train_chat_17.py` with context size 24, hidden size 48, 25 epochs, and separate output `data/model_1_7.json`.
+- Added `main_chat_17.py` for interactive generation and `test_chat_17.py` for corpus coverage, prompt construction, reply extraction, and training/generation smoke tests.
+- Main repository implementation commits: corpus `c196a14a5d6e39c6a536631a74548cd1ad6b1fb8`, trainer `da29a8de6ccc78840d039728018423486c347c0a`, runner `fead92acfa94ba5232b190b126fa0c855cd0f6aa`, tests `6709749744b58dbce184ba43ce3bad466027b71b`, README `c60f7266a4e625f6db3d33f270f49314fbdfd48c`.
+- Verification commands: `git pull --rebase origin main`, `python -m unittest test_chat_17.py`, `python train_chat_17.py`, then `python main_chat_17.py`.
+- User-side tests and training have not yet been run/confirmed. NOVA 1.7 remains a small character-level model trained on 40 examples; it is a multi-task generation experiment, not reliable general-purpose semantic understanding.
+
 ## NOVA 1.6 — Dialogue-style chat prototype committed (2026-12-27; user tests pending)
 
 - Added a separate 40-example Japanese dialogue corpus in `dialogue_corpus_16.py`.
